@@ -18,6 +18,7 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Libraries.Drawing;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -31,8 +32,8 @@ public class ParkAuto extends OpMode {
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
     // Poses
-    private final Pose startPose = poseFactory.of(30, 8, 90);
-    private final Pose parkPose = poseFactory.of(10, 94, 90);
+    private final Pose startPose = poseFactory.of(9, 78, 0);
+    private final Pose parkPose = poseFactory.of(9, 110, 0);
 
     // Path methods
 
