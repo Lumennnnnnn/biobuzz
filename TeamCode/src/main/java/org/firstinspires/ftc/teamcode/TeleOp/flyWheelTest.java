@@ -20,21 +20,21 @@ public class flyWheelTest extends OpMode {
     @Override
     public void loop() {
         if (gamepad1.dpadUpWasReleased()) {
-            desiredVelocity += 0.1;
+            desiredVelocity += 10;
         }
         if (gamepad1.dpadDownWasReleased()) {
-            desiredVelocity -= 0.1;
+            desiredVelocity -= 10;
         }
         if (gamepad1.dpadRightWasReleased()) {
-            desiredVelocity += 0.01;
+            desiredVelocity += 1;
         }
         if (gamepad1.dpadLeftWasReleased()) {
-            desiredVelocity -= 0.01;
+            desiredVelocity -= 1;
         }
         if (gamepad1.aWasReleased()) {
             go = !go;
         }
-        desiredVelocity = Range.clip(desiredVelocity, -1,1);
+        desiredVelocity = Range.clip(desiredVelocity, -2500,2500);
         if (go) {
             board.setFlyWheelMotorVelocity(desiredVelocity);
         } else {
@@ -47,7 +47,7 @@ public class flyWheelTest extends OpMode {
         }
 
         telemetry.addData("Desired Velocity TPS: ", desiredVelocity);
-        telemetry.addData("Desired Velocity RPM: ", desiredVelocity/board.getFlyWheelTicksPerRotation()/60);
+        telemetry.addData("Desired Velocity RPM: ", desiredVelocity/board.getFlyWheelTicksPerRotation()*60);
         telemetry.addData("Running:", go);
         telemetry.addData("Motor rotations", board.getFlyWheelMotorRotations());
     }
