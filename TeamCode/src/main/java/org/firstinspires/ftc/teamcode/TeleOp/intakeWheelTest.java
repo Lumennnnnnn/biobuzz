@@ -36,9 +36,9 @@ public class intakeWheelTest extends OpMode {
         }
         speed = Range.clip(speed, -1,1);
         if (go) {
-            board.setintakeMotorSpeed(speed);
+            board.setIntakeMotorSpeed(speed);
         } else {
-            board.setintakeMotorSpeed(0);
+            board.setIntakeMotorSpeed(0);
         }
 
         if (gamepad1.b) {
@@ -47,6 +47,6 @@ public class intakeWheelTest extends OpMode {
         }
         telemetry.addData("Speed: ", speed);
         telemetry.addData("Running:", go);
-        telemetry.addData("Motor rotations", board.getMotorRotations());
+        telemetry.addData("Motor rotations", board.getFlyWheelMotorRotations());
     }
 }

@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.Libraries.ProgrammingBoard2;
 public class flyWheelTest extends OpMode {
     ProgrammingBoard2 board=new ProgrammingBoard2();
 
-    double speed = 0;
+    double desiredVelocity = 0;
     boolean go = false;
     @Override
     public void init() {
@@ -20,33 +20,35 @@ public class flyWheelTest extends OpMode {
     @Override
     public void loop() {
         if (gamepad1.dpadUpWasReleased()) {
-            speed += 0.1;
+            desiredVelocity += 0.1;
         }
         if (gamepad1.dpadDownWasReleased()) {
-            speed -= 0.1;
+            desiredVelocity -= 0.1;
         }
         if (gamepad1.dpadRightWasReleased()) {
-            speed += 0.01;
+            desiredVelocity += 0.01;
         }
         if (gamepad1.dpadLeftWasReleased()) {
-            speed -= 0.01;
+            desiredVelocity -= 0.01;
         }
         if (gamepad1.aWasReleased()) {
             go = !go;
         }
-        speed = Range.clip(speed, -1,1);
+        desiredVelocity = Range.clip(desiredVelocity, -1,1);
         if (go) {
-            board.setMotorSpeed(speed);
+            board.setFlyWheelMotorVelocity(desiredVelocity);
         } else {
-            board.setMotorSpeed(0);
+            board.setFlyWheelMotorVelocity(0);
         }
 
         if (gamepad1.b) {
-            speed = 0;
+            desiredVelocity = 0;
             go = false;
         }
-        telemetry.addData("Speed: ", speed);
+
+        telemetry.addData("Desired Velocity TPS: ", desiredVelocity);
+        telemetry.addData("Desired Velocity RPM: ", desiredVelocity/board.getFlyWheelTicksPerRotation()/60);
         telemetry.addData("Running:", go);
-        telemetry.addData("Motor rotations", board.getMotorRotations());
+        telemetry.addData("Motor rotations", board.getFlyWheelMotorRotations());
     }
 }
