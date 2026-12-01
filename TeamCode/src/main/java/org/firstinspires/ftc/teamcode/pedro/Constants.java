@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.pedro;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.algorithm.Foresight;
 import com.pedropathing.algorithm.ForesightConfig;
 import com.pedropathing.controllers.Controller;
@@ -74,10 +75,4 @@ public class Constants {
                 new Foresight(foresightConfig)
         );
     }
-
-    public static Pose lastPose = new Pose(0,0,0);
-    public static Pose redRightBasket = new Pose(57, 52);
-    public static Pose redLeftBasket = new Pose(57, 90);
-    public static Pose blueRightBasket = new Pose(84,90);
-    public static Pose blueLeftBasket = new Pose(84, 52);
 }

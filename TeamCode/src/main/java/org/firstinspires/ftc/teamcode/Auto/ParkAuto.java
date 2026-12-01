@@ -19,6 +19,7 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Libraries.ChaosConstants;
 import org.firstinspires.ftc.teamcode.Libraries.Drawing;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -68,7 +69,7 @@ public class ParkAuto extends OpMode {
         follower.update();
         Scheduler.execute();
         // add your other methods needed in the loop here
-        Constants.lastPose = follower.pose();
+        ChaosConstants.lastPose = follower.pose();
 
         panelsTelemetry.addData("X", follower.pose().x());
         panelsTelemetry.addData("Y", follower.pose().y());
