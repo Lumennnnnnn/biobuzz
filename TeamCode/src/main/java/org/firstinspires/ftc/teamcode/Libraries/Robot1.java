@@ -1,10 +1,13 @@
 package org.firstinspires.ftc.teamcode.Libraries;
 
+import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
+
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Robot1 {
     double desiredFrontRight;
@@ -61,5 +64,29 @@ public class Robot1 {
         FrontLeftMotor.setPower(desiredFrontLeft);
         BackRightMotor.setPower(desiredBackRight);
         BackLeftMotor.setPower(desiredBackLeft);
+    }
+    public Pose blueRightBasketAim(Pose currentPose){
+        double targetX = Constants.blueRightBasket.x();
+        double targetY = Constants.blueRightBasket.y();
+        double targetHeading = Math.atan2(targetY, targetX); // radians
+        return new Pose(currentPose.x(), currentPose.y(), targetHeading);
+    }
+    public Pose blueLeftBasketAim(Pose currentPose){
+        double targetX = Constants.blueLeftBasket.x();
+        double targetY = Constants.blueLeftBasket.y();
+        double targetHeading = Math.atan2(targetY, targetX); // radians
+        return new Pose(currentPose.x(), currentPose.y(), targetHeading);
+    }
+    public Pose redRightBasketAim(Pose currentPose){
+        double targetX = Constants.redRightBasket.x();
+        double targetY = Constants.redRightBasket.y();
+        double targetHeading = Math.atan2(targetY, targetX); // radians
+        return new Pose(currentPose.x(), currentPose.y(), targetHeading);
+    }
+    public Pose redLeftBasketAim(Pose currentPose){
+        double targetX = Constants.redLeftBasket.x();
+        double targetY = Constants.redLeftBasket.y();
+        double targetHeading = Math.atan2(targetY, targetX); // radians
+        return new Pose(currentPose.x(), currentPose.y(), targetHeading);
     }
 }

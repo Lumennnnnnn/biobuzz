@@ -41,58 +41,32 @@ public class XWing extends OpMode {
 
     @Override
     public void loop() {
-        DrivePowers powers = ManualDrive.fieldCentric(
-                -gamepad1.left_stick_y,
-                -gamepad1.left_stick_x,
-                -gamepad1.right_stick_x,
-                follower.pose().heading()
-        );
-        follower.manual(powers);
-        if(gamepad1.aWasPressed()){
-            double targetX = Constants.redLeftBasket.x();
-            double targetY = Constants.redLeftBasket.y();
-            Pose currentPose = follower.pose();
-            double dx = targetX - currentPose.x();
-            double dy = targetY - currentPose.y();
-            double targetHeading = Math.atan2(dy, dx); // radians
-            Pose aimPose = new Pose(currentPose.x(), currentPose.y(), targetHeading);
-            follower.hold(aimPose);
+        if (gamepad1.left_stick_x>0.01||gamepad1.left_stick_y>0.01||gamepad1.right_stick_x>0.01||gamepad1.left_stick_y<0.01||gamepad1.left_stick_x<0.01||gamepad1.right_stick_x<0.01) {
+            DrivePowers powers = ManualDrive.fieldCentric(
+                    -gamepad1.left_stick_y,
+                    -gamepad1.left_stick_x,
+                    -gamepad1.right_stick_x,
+                    follower.pose().heading()
+            );
+            follower.manual(powers);
+        }
+        if(gamepad1.a){
+            follower.hold(robot.redLeftBasketAim(follower.pose()));
             panelsTelemetry.addData("pointing at red left basket", follower.pose());
             panelsTelemetry.update();
         }
-        if(gamepad1.bWasPressed()){
-            double targetX = Constants.redRightBasket.x();
-            double targetY = Constants.redRightBasket.y();
-            Pose currentPose = follower.pose();
-            double dx = targetX - currentPose.x();
-            double dy = targetY -  currentPose.y();
-            double targetHeading = Math.atan2(dy, dx); // radians
-            Pose aimPose = new Pose(currentPose.x(), currentPose.y(), targetHeading);
-            follower.hold(aimPose);
+        if(gamepad1.b){
+            follower.hold(robot.redRightBasketAim(follower.pose()));
             panelsTelemetry.addData("pointing at red right basket", follower.pose());
             panelsTelemetry.update();
         }
-        if(gamepad1.yWasPressed()){
-            double targetX = Constants.blueLeftBasket.x();
-            double targetY = Constants.blueLeftBasket.y();
-            Pose currentPose = follower.pose();
-            double dx = targetX - currentPose.x();
-            double dy = targetY - currentPose.y();
-            double targetHeading = Math.atan2(dy, dx); // radians
-            Pose aimPose = new Pose(currentPose.x(), currentPose.y(), targetHeading);
-            follower.hold(aimPose);
+        if(gamepad1.y){
+            follower.hold(robot.blueLeftBasketAim(follower.pose()));
             panelsTelemetry.addData("pointing at blue left basket", follower.pose());
             panelsTelemetry.update();
         }
-        if(gamepad1.xWasPressed()){
-            double targetX = Constants.blueRightBasket.x();
-            double targetY = Constants.blueRightBasket.y();
-            Pose currentPose = follower.pose();
-            double dx = targetX - currentPose.x();
-            double dy = targetY - currentPose.y();
-            double targetHeading = Math.atan2(dy, dx); // radians
-            Pose aimPose = new Pose(currentPose.x(), currentPose.y(), targetHeading);
-            follower.hold(aimPose);
+        if(gamepad1.x){
+            follower.hold(robot.blueRightBasketAim(follower.pose()));
             panelsTelemetry.addData("pointing at blue right basket", follower.pose());
             panelsTelemetry.update();
         }
