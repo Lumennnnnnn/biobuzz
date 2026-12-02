@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
+import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.*;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 @Configurable
@@ -16,11 +17,9 @@ public class Robot1 {
     double desiredFrontLeft;
     double desiredBackRight;
     double desiredBackLeft;
-    private double flyWheelTicksPerRotation;
-    private double intakeWheelTicksPerRotation;
-    private ChaosConstants.Alliance myAlliance;
+    private static Alliance myAlliance = Alliance.BLUE; // Default to Blue
     Pose targetHive = new Pose(0,0);
-    private ChaosConstants.ActiveHive activeHive;
+    private static ActiveHive activeHive = ActiveHive.LEFT;
 
     IMU IMU;
     DcMotor FrontLeftMotor;
@@ -44,12 +43,8 @@ public class Robot1 {
         FrontRightMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         flyWheelMotor = hardwareMap.get(DcMotorEx.class, "flyWheel");
         flyWheelMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        // 6000 RPM motor is 28 ticks per rotation.
-        flyWheelTicksPerRotation = 28;
         intakeWheelMotor = hardwareMap.get(DcMotorEx.class, "intakeWheel");
         intakeWheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        // 1150 RPM motor is 145.1 ticks per rotation. https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-5-2-1-ratio-24mm-length-8mm-rex-shaft-1150-rpm-3-3-5v-encoder/
-        intakeWheelTicksPerRotation = 145.1;
     }
 
     public void resetIMU() {
@@ -86,10 +81,10 @@ public class Robot1 {
         double targetHeading = Math.atan2(targetHive.y(), targetHive.x()); // radians
         return new Pose(currentPose.x(), currentPose.y(), targetHeading);
     }
-    public ChaosConstants.Alliance getAlliance(){
+    public Alliance getAlliance(){
         return myAlliance;
     }
-    public void setMyAlliance(ChaosConstants.Alliance newAlliance){
+    public void setMyAlliance(Alliance newAlliance){
         myAlliance = newAlliance;
         updateTargetPose();
     }
@@ -97,25 +92,25 @@ public class Robot1 {
         return targetHive;
     }
     public void swapActiveHive(){
-        if (activeHive == ChaosConstants.ActiveHive.RIGHT){
-            activeHive = ChaosConstants.ActiveHive.LEFT;
+        if (activeHive == ActiveHive.RIGHT){
+            activeHive = ActiveHive.LEFT;
         }else{
-            activeHive = ChaosConstants.ActiveHive.RIGHT;
+            activeHive = ActiveHive.RIGHT;
         }
         updateTargetPose();
     }
     private void updateTargetPose(){
-        if(myAlliance == ChaosConstants.Alliance.BLUE){
-            if(activeHive == ChaosConstants.ActiveHive.LEFT){
-                targetHive = ChaosConstants.blueLeftHive;
+        if(myAlliance == Alliance.BLUE){
+            if(activeHive == ActiveHive.LEFT){
+                targetHive = blueLeftHive;
             }else {
-                targetHive = ChaosConstants.blueRightHive;
+                targetHive = blueRightHive;
             }
         }else {
-            if(activeHive == ChaosConstants.ActiveHive.RIGHT){
-                targetHive = ChaosConstants.redRightHive;
+            if(activeHive == ActiveHive.RIGHT){
+                targetHive = redRightHive;
             }else{
-                targetHive = ChaosConstants.redLeftHive;
+                targetHive = redLeftHive;
             }
         }
     }

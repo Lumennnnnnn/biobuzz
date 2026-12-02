@@ -8,6 +8,9 @@ import com.bylazar.field.PanelsField;
 import com.bylazar.field.Style;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.pedropathing.paths.PathSegment;
+
+import java.util.List;
 
 public class Drawing {
     private final static FieldManager panelsField = PanelsField.INSTANCE.getField();
@@ -62,8 +65,8 @@ public class Drawing {
         double heading_x = Math.cos(pose.heading())*ROBOT_RADIUS + pose.x();
         double heading_y = Math.sin(pose.heading())*ROBOT_RADIUS + pose.y();
         panelsField.line(heading_x, heading_y);
-        panelsTelemetry.addData("heading_x", heading_x);
-        panelsTelemetry.addData("heading_y", heading_y);
+        //panelsTelemetry.addData("heading_x", heading_x);
+        //panelsTelemetry.addData("heading_y", heading_y);
 
     }
 
@@ -83,24 +86,19 @@ public class Drawing {
      * @param style the parameters used to draw the Path with
      */
     public static void drawPath(Path path, Style style) {
-        /*List<PathSegment> segments = path.getSegments();
-        for (PathSegment s : segments) {
-        }
-        double[][] points = path.getPanelsDrawingPoints();
+        final int POINTS_PER_SEGMENT = 5;
+        panelsField.setStyle(style);
+        Pose p = path.get(0);
+        panelsField.moveCursor(p.x(), p.y());
 
-        for (int i = 0; i < points[0].length; i++) {
-            for (int j = 0; j < points.length; j++) {
-                if (Double.isNaN(points[j][i])) {
-                    points[j][i] = 0;
-                }
+        List<PathSegment> segments = path.getSegments();
+        for (PathSegment s : segments) {
+            for (int i = 0; i < POINTS_PER_SEGMENT; i++) {
+                p = s.get(i/(POINTS_PER_SEGMENT*1.0));
+                panelsField.line(p.x(), p.y());
+                panelsField.moveCursor(p.x(),p.y());
             }
         }
-
-        panelsField.setStyle(style);
-        panelsField.moveCursor(points[0][0], points[0][1]);
-        panelsField.line(points[1][0], points[1][1]);
-        */
-
     }
 
 

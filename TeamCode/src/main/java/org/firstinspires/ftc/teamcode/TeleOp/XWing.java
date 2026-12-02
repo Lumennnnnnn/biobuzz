@@ -14,10 +14,12 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.Range;
 
-import org.firstinspires.ftc.teamcode.Libraries.ChaosConstants;
+import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.*;
 import org.firstinspires.ftc.teamcode.Libraries.Drawing;
 import org.firstinspires.ftc.teamcode.Libraries.Robot1;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+
+import java.util.Locale;
 
 @TeleOp(name = "X-Wing", group = "Test")
 public class XWing extends OpMode {
@@ -30,7 +32,7 @@ public class XWing extends OpMode {
 
     @Override
     public void start() {
-        follower.setPose(ChaosConstants.lastPose);
+        follower.setPose(lastPose);
         follower.update();
     }
 
@@ -85,10 +87,10 @@ public class XWing extends OpMode {
             go = false;
         }
         if (gamepad2.backWasReleased()){
-            if(robot.getAlliance() == ChaosConstants.Alliance.RED){
-                robot.setMyAlliance(ChaosConstants.Alliance.BLUE);
+            if(robot.getAlliance() == Alliance.RED){
+                robot.setMyAlliance(Alliance.BLUE);
             } else {
-                robot.setMyAlliance(ChaosConstants.Alliance.RED);
+                robot.setMyAlliance(Alliance.RED);
             }
         }
         if (gamepad2.yWasReleased()){
@@ -97,13 +99,14 @@ public class XWing extends OpMode {
 
         telemetry.addData("Alliance Color", robot.getAlliance());
         telemetry.addData("Target Hive", robot.getTargetHive());
+        Pose currentPose = follower.pose();
+        String currentPoseString = String.format(Locale.ENGLISH, "%.2f X, %.2f Y, %.2f Θ", currentPose.x(),currentPose.y(),Math.toDegrees(currentPose.heading()));
+        telemetry.addData("Current Pose: ", currentPoseString);
         telemetry.update();
 
         panelsTelemetry.addData("Alliance Color", robot.getAlliance());
         panelsTelemetry.addData("Target Hive", robot.getTargetHive());
-        panelsTelemetry.addData("X", follower.pose().x());
-        panelsTelemetry.addData("Y", follower.pose().y());
-        panelsTelemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
+        panelsTelemetry.addData("X", currentPoseString);
         panelsTelemetry.update();
 
         follower.update();
