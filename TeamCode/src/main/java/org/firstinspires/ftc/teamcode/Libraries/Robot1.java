@@ -10,7 +10,6 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.*;
 
-import org.firstinspires.ftc.teamcode.pedro.Constants;
 @Configurable
 public class Robot1 {
     double desiredFrontRight;
