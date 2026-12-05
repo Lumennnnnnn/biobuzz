@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.Libraries;
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -27,6 +28,7 @@ public class Robot1 {
     DcMotor BackRightMotor;
     private DcMotorEx intakeWheelMotor;
     private DcMotorEx flyWheelMotor;
+    CRServo elevatorServo;
 
     public void init(HardwareMap hardwareMap) { //init, runs during the init phase of teleop
         IMU = hardwareMap.get(IMU.class, "imu");
@@ -44,6 +46,10 @@ public class Robot1 {
         flyWheelMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         intakeWheelMotor = hardwareMap.get(DcMotorEx.class, "intakeWheel");
         intakeWheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        // 1150 RPM motor is 145.1 ticks per rotation. https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-5-2-1-ratio-24mm-length-8mm-rex-shaft-1150-rpm-3-3-5v-encoder/
+        intakeWheelTicksPerRotation = 145.1;
+        elevatorServo = hardwareMap.crservo.get("elevatorServo");
+        elevatorServo.setDirection(DcMotorSimple.Direction.FORWARD);
     }
 
     public void resetIMU() {
@@ -124,4 +130,10 @@ public class Robot1 {
     }
     public double getFlyWheelTicksPerRotation() { return flyWheelTicksPerRotation; }
     public double getIntakeWheelTicksPerRotation() { return intakeWheelTicksPerRotation; }
+    public void setElevatorServo(double speed){
+        elevatorServo.setPower(speed);
+    }
+    public double elevatorServoPower(){
+        return elevatorServo.getPower();
+    }
 }

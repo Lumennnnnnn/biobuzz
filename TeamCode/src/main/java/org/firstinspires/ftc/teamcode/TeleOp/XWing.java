@@ -23,6 +23,8 @@ public class XWing extends OpMode {
     private Follower follower;
     double desiredVelocity = 0;
     boolean go = false;
+    double speed = 0;
+    boolean intakeOn = false;
 
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
@@ -58,16 +60,16 @@ public class XWing extends OpMode {
         }
 
         if (gamepad2.dpadUpWasReleased()) {
-            desiredVelocity += 10;
+            desiredVelocity += 100;
         }
         if (gamepad2.dpadDownWasReleased()) {
-            desiredVelocity -= 10;
+            desiredVelocity -= 100;
         }
         if (gamepad2.dpadRightWasReleased()) {
-            desiredVelocity += 1;
+            desiredVelocity += 10;
         }
         if (gamepad2.dpadLeftWasReleased()) {
-            desiredVelocity -= 1;
+            desiredVelocity -= 10;
         }
         if (gamepad2.aWasReleased()) {
             go = !go;
@@ -82,6 +84,11 @@ public class XWing extends OpMode {
             desiredVelocity = 0;
             go = false;
         }
+
+        robot.setIntakeMotorSpeed(gamepad2.left_trigger);
+
+        robot.setElevatorServo(gamepad2.right_trigger);
+
         if (gamepad2.backWasReleased()){
             if(robot.getAlliance() == Alliance.RED){
                 robot.setMyAlliance(Alliance.BLUE);
@@ -98,6 +105,8 @@ public class XWing extends OpMode {
         Pose currentPose = follower.pose();
         String currentPoseString = String.format(Locale.ENGLISH, "%.2f X, %.2f Y, %.2f Θ", currentPose.x(),currentPose.y(),Math.toDegrees(currentPose.heading()));
         telemetry.addData("Current Pose: ", currentPoseString);
+        telemetry.addData("Elevator Servo power: ", robot.elevatorServoPower());
+        telemetry.addData("Intake Speed: ", robot.getIntakeWheelTicksPerRotation());
         telemetry.update();
 
         panelsTelemetry.addData("Alliance Color", robot.getAlliance());
