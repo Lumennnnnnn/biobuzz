@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.TeleOp;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.drivetrain.DrivePowers;
@@ -17,11 +18,14 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.Locale;
 
+@Configurable
 @TeleOp(name = "X-Wing", group = "Test")
 public class XWing extends OpMode {
     Robot1 robot = new Robot1();
     private Follower follower;
-    double desiredVelocity = 0;
+    public static double desiredVelocity = 0;
+    public static double desiredIntakeSpeed = 0;
+    public static double desiredElevatorPower = 0;
     boolean go = false;
     double speed = 0;
     boolean intakeOn = false;
@@ -47,9 +51,9 @@ public class XWing extends OpMode {
     public void loop() {
         if (gamepad1.left_stick_x>0.01||gamepad1.left_stick_y>0.01||gamepad1.right_stick_x>0.01||gamepad1.left_stick_y<0.01||gamepad1.left_stick_x<0.01||gamepad1.right_stick_x<0.01) {
             DrivePowers powers = ManualDrive.fieldCentric(
-                    -gamepad1.left_stick_y,
-                    -gamepad1.left_stick_x,
-                    -gamepad1.right_stick_x,
+                    -gamepad1.left_stick_y/3,
+                    -gamepad1.left_stick_x/3,
+                    -gamepad1.right_stick_x/3,
                     follower.pose().heading()
             );
             follower.manual(powers);
@@ -85,9 +89,11 @@ public class XWing extends OpMode {
             go = false;
         }
 
-        robot.setIntakeMotorSpeed(gamepad2.left_trigger);
+        desiredIntakeSpeed = gamepad2.left_trigger;
+        robot.setIntakeMotorSpeed(desiredIntakeSpeed);
 
-        robot.setElevatorServo(gamepad2.right_trigger);
+        desiredElevatorPower = gamepad2.right_trigger;
+        robot.setElevatorServo(desiredElevatorPower);
 
         if (gamepad2.backWasReleased()){
             if(robot.getAlliance() == Alliance.RED){
@@ -105,14 +111,12 @@ public class XWing extends OpMode {
         Pose currentPose = follower.pose();
         String currentPoseString = String.format(Locale.ENGLISH, "%.2f X, %.2f Y, %.2f Θ", currentPose.x(),currentPose.y(),Math.toDegrees(currentPose.heading()));
         telemetry.addData("Current Pose: ", currentPoseString);
-        telemetry.addData("Elevator Servo power: ", robot.elevatorServoPower());
-        telemetry.addData("Intake Speed: ", robot.getIntakeWheelTicksPerRotation());
+        telemetry.addData("Elevator Servo power: ", desiredElevatorPower);
+        telemetry.addData("Intake Speed: ", desiredIntakeSpeed);
+        telemetry.addData("Flywheel velocity: ", desiredVelocity);
         telemetry.update();
 
-        panelsTelemetry.addData("Alliance Color", robot.getAlliance());
-        panelsTelemetry.addData("Target Hive", robot.getTargetHive());
-        panelsTelemetry.addData("X", currentPoseString);
-        panelsTelemetry.update();
+        panelsTelemetry.update(telemetry);
 
         follower.update();
         Drawing.drawDebug(follower);
