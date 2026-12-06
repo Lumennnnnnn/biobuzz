@@ -76,14 +76,16 @@ public class Robot1 {
         motor.setPower(power);
     }
 
-    public void actMotors() {
+    public void actMotors() { //act function
         FrontRightMotor.setPower(desiredFrontRight);
         FrontLeftMotor.setPower(desiredFrontLeft);
         BackRightMotor.setPower(desiredBackRight);
         BackLeftMotor.setPower(desiredBackLeft);
     }
-    public Pose HiveAim(Pose currentPose){
-        double targetHeading = Math.atan2(targetHive.y(), targetHive.x()); // radians
+    public Pose HiveAim(Pose currentPose){ //this aims at the hive
+        double tX = targetHive.x() - currentPose.x();
+        double tY = targetHive.y() - currentPose.y();
+        double targetHeading = Math.atan2(tY, tX); // radians
         return new Pose(currentPose.x(), currentPose.y(), targetHeading);
     }
     public Alliance getAlliance(){
@@ -93,10 +95,10 @@ public class Robot1 {
         myAlliance = newAlliance;
         updateTargetPose();
     }
-    public Pose getTargetHive() {
+    public Pose getTargetHive() { //this lets us know what hive we're aiming at
         return targetHive;
     }
-    public void swapActiveHive(){
+    public void swapActiveHive(){ //switches which hive we're pointed at
         if (activeHive == ActiveHive.RIGHT){
             activeHive = ActiveHive.LEFT;
         }else{
@@ -104,7 +106,7 @@ public class Robot1 {
         }
         updateTargetPose();
     }
-    private void updateTargetPose(){
+    private void updateTargetPose(){ //sets which target pose we're using
         if(myAlliance == Alliance.BLUE){
             if(activeHive == ActiveHive.LEFT){
                 targetHive = blueLeftHive;
@@ -119,11 +121,11 @@ public class Robot1 {
             }
         }
     }
-    public void setFlyWheelMotorSpeed(double speed){
+    public void setFlyWheelMotorSpeed(double speed){ //this sets the flywheel speed
         flyWheelMotor.setPower(speed);
     }
-    public void setFlyWheelMotorVelocity(double velocity) { flyWheelMotor.setVelocity(velocity);}
-    public void setIntakeMotorSpeed(double speed){ intakeWheelMotor.setPower(speed); }
+    public void setFlyWheelMotorVelocity(double velocity) { flyWheelMotor.setVelocity(velocity);} //sets flywheel velocity
+    public void setIntakeMotorSpeed(double speed){ intakeWheelMotor.setPower(speed); } //sets the intake motor speed
     public void setIntakeMotorVelocity(double velocityTPS) { intakeWheelMotor.setVelocity(velocityTPS);}
     public double getFlyWheelMotorRotations(){
         return flyWheelMotor.getCurrentPosition() / flyWheelTicksPerRotation;
@@ -131,8 +133,8 @@ public class Robot1 {
     public double getFlyWheelTicksPerRotation() { return flyWheelTicksPerRotation; }
     public double getIntakeWheelTicksPerRotation() { return intakeWheelTicksPerRotation; }
     public void setElevatorServo(double speed){
-        elevatorServo.setPower(speed);
-    }
+            elevatorServo.setPower(speed);
+        }
     public double elevatorServoPower(){
         return elevatorServo.getPower();
     }

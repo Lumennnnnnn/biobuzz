@@ -51,9 +51,9 @@ public class XWing extends OpMode {
     public void loop() {
         if (gamepad1.left_stick_x>0.01||gamepad1.left_stick_y>0.01||gamepad1.right_stick_x>0.01||gamepad1.left_stick_y<0.01||gamepad1.left_stick_x<0.01||gamepad1.right_stick_x<0.01) {
             DrivePowers powers = ManualDrive.fieldCentric(
-                    -gamepad1.left_stick_y/3,
-                    -gamepad1.left_stick_x/3,
-                    -gamepad1.right_stick_x/3,
+                    -gamepad1.left_stick_y,
+                    -gamepad1.left_stick_x,
+                    -gamepad1.right_stick_x,
                     follower.pose().heading()
             );
             follower.manual(powers);
@@ -93,7 +93,11 @@ public class XWing extends OpMode {
         robot.setIntakeMotorSpeed(desiredIntakeSpeed);
 
         desiredElevatorPower = gamepad2.right_trigger;
-        robot.setElevatorServo(desiredElevatorPower);
+        if (gamepad2.right_trigger> 0.01) {
+            robot.setElevatorServo(0.1);
+        }else {
+            robot.setElevatorServo(0.0);
+        }
 
         if (gamepad2.backWasReleased()){
             if(robot.getAlliance() == Alliance.RED){
