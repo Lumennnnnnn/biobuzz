@@ -99,7 +99,7 @@ public class XWing extends OpMode {
             robot.setElevatorServo(0.0);
         }
 
-        if (gamepad2.backWasReleased()){
+        if (gamepad2.backWasReleased()){ //this switches our alliance between red and blue for testing.
             if(robot.getAlliance() == Alliance.RED){
                 robot.setMyAlliance(Alliance.BLUE);
             } else {
@@ -118,9 +118,8 @@ public class XWing extends OpMode {
         telemetry.addData("Elevator Servo power: ", desiredElevatorPower);
         telemetry.addData("Intake Speed: ", desiredIntakeSpeed);
         telemetry.addData("Flywheel velocity: ", desiredVelocity);
-        telemetry.update();
-
         panelsTelemetry.update(telemetry);
+        telemetry.update();
 
         follower.update();
         Drawing.drawDebug(follower);
