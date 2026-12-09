@@ -123,8 +123,9 @@ public class XWing extends OpMode {
         telemetry.addData("Intake Speed: ", desiredIntakeSpeed);
         telemetry.addData("Flywheel velocity: ", desiredVelocity);
         telemetry.addData("distance to hive",currentPose.distance(robot.getTargetHive()));
+
         panelsTelemetry.addData("Current Pose: ", currentPoseString);
-   +     panelsTelemetry.addData("Elevator Servo power: ", desiredElevatorPower);
+        panelsTelemetry.addData("Elevator Servo power: ", desiredElevatorPower);
         panelsTelemetry.addData("Intake Speed: ", desiredIntakeSpeed);
         panelsTelemetry.addData("Flywheel velocity: ", desiredVelocity);
         panelsTelemetry.addData("distance to hive",currentPose.distance(robot.getTargetHive()));
