@@ -98,6 +98,9 @@ public class Robot1 {
     public Pose getTargetHive() { //this lets us know what hive we're aiming at
         return targetHive;
     }
+    public ActiveHive getActiveHive() {
+        return activeHive;
+    }
     public void swapActiveHive(){ //switches which hive we're pointed at
         if (activeHive == ActiveHive.RIGHT){
             activeHive = ActiveHive.LEFT;

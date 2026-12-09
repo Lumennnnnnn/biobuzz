@@ -113,8 +113,10 @@ public class XWing extends OpMode {
 
         telemetry.addData("Alliance Color", robot.getAlliance());
         telemetry.addData("Target Hive", robot.getTargetHive());
+        telemetry.addData("Active Hive", robot.getActiveHive());
         panelsTelemetry.addData("Alliance Color", robot.getAlliance());
         panelsTelemetry.addData("Target Hive", robot.getTargetHive());
+        panelsTelemetry.addData("Active Hive", robot.getActiveHive());
 
         Pose currentPose = follower.pose();
         String currentPoseString = String.format(Locale.ENGLISH, "%.2f X, %.2f Y, %.2f Θ", currentPose.x(),currentPose.y(),Math.toDegrees(currentPose.heading()));
