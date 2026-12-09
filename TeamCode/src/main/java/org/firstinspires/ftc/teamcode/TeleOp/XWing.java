@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.TeleOp;
 
 import com.bylazar.configurables.annotations.Configurable;
+import com.bylazar.field.Style;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.drivetrain.DrivePowers;
@@ -99,30 +100,40 @@ public class XWing extends OpMode {
             robot.setElevatorServo(0.0);
         }
 
-        if (gamepad2.backWasReleased()){ //this switches our alliance between red and blue for testing.
+        if (gamepad1.xWasReleased()){ //this switches our alliance between red and blue for testing.
             if(robot.getAlliance() == Alliance.RED){
                 robot.setMyAlliance(Alliance.BLUE);
             } else {
                 robot.setMyAlliance(Alliance.RED);
             }
         }
-        if (gamepad2.yWasReleased()){
+        if (gamepad1.yWasReleased()){
             robot.swapActiveHive();
         }
 
         telemetry.addData("Alliance Color", robot.getAlliance());
         telemetry.addData("Target Hive", robot.getTargetHive());
+        panelsTelemetry.addData("Alliance Color", robot.getAlliance());
+        panelsTelemetry.addData("Target Hive", robot.getTargetHive());
+
         Pose currentPose = follower.pose();
         String currentPoseString = String.format(Locale.ENGLISH, "%.2f X, %.2f Y, %.2f Θ", currentPose.x(),currentPose.y(),Math.toDegrees(currentPose.heading()));
         telemetry.addData("Current Pose: ", currentPoseString);
         telemetry.addData("Elevator Servo power: ", desiredElevatorPower);
         telemetry.addData("Intake Speed: ", desiredIntakeSpeed);
         telemetry.addData("Flywheel velocity: ", desiredVelocity);
+        telemetry.addData("distance to hive",currentPose.distance(robot.getTargetHive()));
+        panelsTelemetry.addData("Current Pose: ", currentPoseString);
+   +     panelsTelemetry.addData("Elevator Servo power: ", desiredElevatorPower);
+        panelsTelemetry.addData("Intake Speed: ", desiredIntakeSpeed);
+        panelsTelemetry.addData("Flywheel velocity: ", desiredVelocity);
+        panelsTelemetry.addData("distance to hive",currentPose.distance(robot.getTargetHive()));
         panelsTelemetry.update(telemetry);
         telemetry.update();
 
         follower.update();
         Drawing.drawDebug(follower);
+        Drawing.drawTarget(robot.getTargetHive(),new Style("#46066b","#999017",0.5));
     }
 
     @Override

@@ -44,7 +44,15 @@ public class Drawing {
 
         sendPacket();
     }
+    public static void drawTarget(Pose pose, Style style) {
+        if (pose == null || Double.isNaN(pose.x()) || Double.isNaN(pose.y()) || Double.isNaN(pose.heading())) {
+            return;
+        }
 
+        panelsField.setStyle(style);
+        panelsField.moveCursor(pose.x(), pose.y());
+        panelsField.circle(3);
+    }
     /**
      * This draws a robot at a specified Pose with a specified
      * look. The heading is represented as a line.
