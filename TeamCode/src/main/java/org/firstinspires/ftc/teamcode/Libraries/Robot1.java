@@ -9,6 +9,8 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.util.Range;
+
 import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.*;
 
 @Configurable
@@ -140,5 +142,20 @@ public class Robot1 {
         }
     public double elevatorServoPower(){
         return elevatorServo.getPower();
+    }
+
+    public void shoot(Pose current) {
+        double distance = current.distance(getTargetHive());
+        // Run the transfer servo
+        setElevatorServo(ChaosConstants.elevatorServoSpeed);
+        // Run the flywheel at the correct speed
+        double targetSpeed = distance;
+        Range.scale(targetSpeed, 0, 72, ChaosConstants.minFlywheelSpeed, ChaosConstants.maxFlywheelSpeed);
+        setFlyWheelMotorVelocity(targetSpeed);
+    }
+
+    public void stopShooting() {
+        setElevatorServo(0.0);
+        setFlyWheelMotorVelocity(0);
     }
 }
