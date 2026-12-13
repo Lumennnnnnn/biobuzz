@@ -37,7 +37,7 @@ public class servoTransferTest extends OpMode {
         }
         speed = Range.clip(speed, -2500,2500);
         if (go) {
-            robot.setFlyWheelMotorVelocity(2100);
+            robot.setFlyWheelMotorVelocity(1200);
             robot.setElevatorServo(speed);
         } else {
             robot.setFlyWheelMotorVelocity(0);
