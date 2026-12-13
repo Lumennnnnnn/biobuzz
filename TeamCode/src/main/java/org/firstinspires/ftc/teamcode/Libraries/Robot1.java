@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.Libraries;
 
 import com.bylazar.configurables.annotations.Configurable;
+import com.bylazar.telemetry.PanelsTelemetry;
+import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -31,8 +33,11 @@ public class Robot1 {
     private DcMotorEx intakeWheelMotor;
     private DcMotorEx flyWheelMotor;
     CRServo elevatorServo;
+    private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
+
 
     public void init(HardwareMap hardwareMap) { //init, runs during the init phase of teleop
+
         IMU = hardwareMap.get(IMU.class, "imu");
         FrontLeftMotor = hardwareMap.dcMotor.get("frontLeft");
         BackLeftMotor = hardwareMap.dcMotor.get("backLeft");
@@ -149,8 +154,8 @@ public class Robot1 {
         // Run the transfer servo
         setElevatorServo(ChaosConstants.elevatorServoSpeed);
         // Run the flywheel at the correct speed
-        double targetSpeed = distance;
-        Range.scale(targetSpeed, 0, 72, ChaosConstants.minFlywheelSpeed, ChaosConstants.maxFlywheelSpeed);
+        double targetSpeed = Range.scale(distance, ChaosConstants.minDistance, ChaosConstants.maxDistance, ChaosConstants.minFlywheelSpeed, ChaosConstants.maxFlywheelSpeed);
+        panelsTelemetry.addData("TargetFlywheelSpeed:", targetSpeed);
         setFlyWheelMotorVelocity(targetSpeed);
     }
 
