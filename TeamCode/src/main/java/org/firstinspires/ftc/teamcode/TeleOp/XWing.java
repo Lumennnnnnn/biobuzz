@@ -28,10 +28,7 @@ public class XWing extends OpMode {
     public static double desiredIntakeSpeed = 0;
     public static double desiredElevatorPower = 0;
     boolean go = false;
-    double speed = 0;
-    boolean intakeOn = false;
     static boolean readyToShoot = false;
-    boolean manual = false;
 
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
@@ -86,23 +83,14 @@ public class XWing extends OpMode {
             readyToShoot = true;
         }
         desiredVelocity = Range.clip(desiredVelocity, -2500,2500);
-        if (manual) {
-            if (go) {
-                robot.setFlyWheelMotorVelocity(desiredVelocity);
-            } else {
-                robot.setFlyWheelMotorVelocity(0);
-            }
-            if (gamepad2.b) {
-                desiredVelocity = 0;
-                go = false;
-            }
-        }else {
-            if (gamepad2.leftBumperWasPressed()){
-                robot.setFlyWheelMotorVelocity(robot.calcPowerForFlywheel(follower.pose()));
-            }
+        if (go) {
+            robot.setFlyWheelMotorVelocity(desiredVelocity);
+        } else {
+            robot.setFlyWheelMotorVelocity(0);
         }
-        if (gamepad2.rightBumperWasPressed()){
-            manual = !manual;
+        if (gamepad2.b) {
+            desiredVelocity = 0;
+            go = false;
         }
 
         desiredIntakeSpeed = gamepad2.left_trigger;
