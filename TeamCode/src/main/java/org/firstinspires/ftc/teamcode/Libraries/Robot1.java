@@ -90,8 +90,8 @@ public class Robot1 {
         BackLeftMotor.setPower(desiredBackLeft);
     }
     public Pose HiveAim(Pose currentPose){ //this aims at the hive
-        double tX = targetHive.x() - currentPose.x();
-        double tY = targetHive.y() - currentPose.y();
+        double tX = -(targetHive.x() - currentPose.x());
+        double tY = -(targetHive.y() - currentPose.y());
         double targetHeading = Math.atan2(tY, tX); // radians
         return new Pose(currentPose.x(), currentPose.y(), targetHeading);
     }
