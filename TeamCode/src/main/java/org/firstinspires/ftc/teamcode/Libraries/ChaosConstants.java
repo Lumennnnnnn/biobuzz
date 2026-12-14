@@ -14,6 +14,12 @@ public class ChaosConstants {
     public static final Pose redLeftHive = new Pose(57, 90);
     public static final Pose blueRightHive = new Pose(84,90);
     public static final Pose blueLeftHive = new Pose(84, 52);
+    public static double elevatorServoSpeed = 0.1;
+    public static double minFlywheelSpeed = 1000;
+    public static double maxFlywheelSpeed = 2500;
+    public static double minDistance = 0;
+    public static double maxDistance = 72;
+
     public enum Alliance {
         BLUE,
         RED

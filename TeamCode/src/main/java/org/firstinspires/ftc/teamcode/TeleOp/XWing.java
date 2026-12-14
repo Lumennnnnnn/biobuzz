@@ -28,6 +28,9 @@ public class XWing extends OpMode {
     public static double desiredIntakeSpeed = 0;
     public static double desiredElevatorPower = 0;
     boolean go = false;
+    double speed = 0;
+    boolean intakeOn = false;
+    static boolean readyToShoot = false;
     boolean manual = false;
 
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
@@ -77,6 +80,10 @@ public class XWing extends OpMode {
         }
         if (gamepad2.aWasReleased()) {
             go = !go;
+            readyToShoot = false;
+        }
+        if (gamepad2.aWasPressed()) {
+            readyToShoot = true;
         }
         desiredVelocity = Range.clip(desiredVelocity, -2500,2500);
         if (manual) {
@@ -117,6 +124,12 @@ public class XWing extends OpMode {
         }
         if (gamepad1.yWasReleased()){
             robot.swapActiveHive();
+        }
+
+        if (readyToShoot) {
+            robot.shoot(follower.pose());
+        } else {
+            robot.stopShooting();
         }
 
         telemetry.addData("Alliance Color", robot.getAlliance());
