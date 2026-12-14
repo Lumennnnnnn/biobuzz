@@ -5,6 +5,10 @@ import com.pedropathing.math.Pose;
 
 @Configurable
 public class ChaosConstants {
+    public static double maxDistance = 68;
+    public static double minDistance = 10;
+    public static double maxVelocity = 1620;
+    public static double minVelocity =  1350;
     public static Pose lastPose = new Pose(0,0,0);
     public static final Pose redRightHive = new Pose(57, 52);
     public static final Pose redLeftHive = new Pose(57, 90);

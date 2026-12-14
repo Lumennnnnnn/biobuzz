@@ -88,6 +88,13 @@ public class Robot1 {
         double targetHeading = Math.atan2(tY, tX); // radians
         return new Pose(currentPose.x(), currentPose.y(), targetHeading);
     }
+    public double calcPowerForFlywheel(Pose currentPosition) { // calculates the VELOCITY to spin the flywheel at to score
+        double slope = (ChaosConstants.maxVelocity - ChaosConstants.minVelocity) / (ChaosConstants.maxDistance - ChaosConstants.minDistance);
+        return slope * (distanceFromHive(currentPosition) - ChaosConstants.minDistance) + ChaosConstants.minVelocity;
+    }
+    public double distanceFromHive(Pose current){
+        return getTargetHive().distance(current);
+    }
     public Alliance getAlliance(){
         return myAlliance;
     }
