@@ -24,6 +24,8 @@ public class Robot1 {
     private static Alliance myAlliance = Alliance.BLUE; // Default to Blue
     Pose targetHive = new Pose(0,0);
     private static ActiveHive activeHive = ActiveHive.LEFT;
+    int counter = 0;
+    int counterStop = 0;
 
     IMU IMU;
     DcMotor FrontLeftMotor;
@@ -83,12 +85,12 @@ public class Robot1 {
         motor.setPower(power);
     }
 
-    public void actMotors() { //act function
+    public void actMotors() { //act drive function
         FrontRightMotor.setPower(desiredFrontRight);
         FrontLeftMotor.setPower(desiredFrontLeft);
         BackRightMotor.setPower(desiredBackRight);
         BackLeftMotor.setPower(desiredBackLeft);
-    }
+    }//TODO make an all act function
     public Pose HiveAim(Pose currentPose){ //this aims at the hive
         double tX = -(targetHive.x() - currentPose.x());
         double tY = -(targetHive.y() - currentPose.y());
@@ -159,11 +161,17 @@ public class Robot1 {
         // Run the flywheel at the correct speed
         double targetSpeed = Range.scale(distance, ChaosConstants.minDistance, ChaosConstants.maxDistance, ChaosConstants.minFlywheelSpeed, ChaosConstants.maxFlywheelSpeed);
         panelsTelemetry.addData("TargetFlywheelSpeed:", targetSpeed);
-        setFlyWheelMotorVelocity(targetSpeed);
+        panelsTelemetry.addData("Counter", counter);
+        panelsTelemetry.addData("Counter Stop", counterStop);
+        setFlyWheelMotorVelocity(targetSpeed); //switch to DESIRED velocity
+        counter++;
     }
 
     public void stopShooting() {
         setElevatorServo(0.0);
         setFlyWheelMotorVelocity(0);
+        panelsTelemetry.addData("Counter Stop", counterStop);
+        panelsTelemetry.addData("Counter", counter);
+        counterStop++;
     }
 }
