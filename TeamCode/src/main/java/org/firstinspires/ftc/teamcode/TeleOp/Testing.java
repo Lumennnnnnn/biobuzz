@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.TeleOp;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.Libraries.Robot1;
 
@@ -36,6 +35,6 @@ public class Testing extends OpMode {
             robot.setDesiredBackRight(0);
             robot.setDesiredBackLeft(0);
         }
-        robot.actMotors();
+        robot.actDriveMotors();
     }
 }

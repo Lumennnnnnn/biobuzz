@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.util.Range;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
 import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.*;
 
 @Configurable
@@ -21,6 +22,9 @@ public class Robot1 {
     double desiredFrontLeft;
     double desiredBackRight;
     double desiredBackLeft;
+    double desiredFlywheelVelocity;
+    double desiredIntakePower;
+    double desiredElevatorPower;
     private static Alliance myAlliance = Alliance.BLUE; // Default to Blue
     Pose targetHive = new Pose(0,0);
     private static ActiveHive activeHive = ActiveHive.LEFT;
@@ -85,12 +89,27 @@ public class Robot1 {
         motor.setPower(power);
     }
 
-    public void actMotors() { //act drive function
+    public void actDriveMotors() { //act drive function
         FrontRightMotor.setPower(desiredFrontRight);
         FrontLeftMotor.setPower(desiredFrontLeft);
         BackRightMotor.setPower(desiredBackRight);
         BackLeftMotor.setPower(desiredBackLeft);
-    }//TODO make an all act function
+    }
+    public void actAll() {
+        actDriveMotors();
+        actFlywheel();
+        actIntake();
+        actElevator();
+    }
+    public void actFlywheel(){
+        flyWheelMotor.setVelocity(desiredFlywheelVelocity);
+    }
+    public void actIntake() {
+        intakeWheelMotor.setPower(desiredIntakePower);
+    }
+    public void actElevator() {
+        elevatorServo.setPower(desiredElevatorPower);
+    }
     public Pose HiveAim(Pose currentPose){ //this aims at the hive
         double tX = -(targetHive.x() - currentPose.x());
         double tY = -(targetHive.y() - currentPose.y());
@@ -149,9 +168,25 @@ public class Robot1 {
     public double getIntakeWheelTicksPerRotation() { return intakeWheelTicksPerRotation; }
     public void setElevatorServo(double speed){
             elevatorServo.setPower(speed);
-        }
-    public double elevatorServoPower(){
-        return elevatorServo.getPower();
+    }
+
+    public void setDesiredIntakePower(double power){
+        desiredIntakePower = power;
+    }
+    public double getDesiredIntakePower(){
+        return desiredIntakePower;
+    }
+    public void setDesiredElevatorPower(double power){
+        desiredElevatorPower = power;
+    }
+    public double getDesiredElevatorPower() {
+        return desiredElevatorPower;
+    }
+    public void setDesiredFlywheelVelocity(double velocity){
+        desiredFlywheelVelocity = velocity;
+    }
+    public double getDesiredFlywheelVelocity(){
+        return desiredFlywheelVelocity;
     }
 
     public void shoot(Pose current) {
@@ -159,11 +194,10 @@ public class Robot1 {
         // Run the transfer servo
         setElevatorServo(ChaosConstants.elevatorServoSpeed);
         // Run the flywheel at the correct speed
-        double targetSpeed = Range.scale(distance, ChaosConstants.minDistance, ChaosConstants.maxDistance, ChaosConstants.minFlywheelSpeed, ChaosConstants.maxFlywheelSpeed);
-        panelsTelemetry.addData("TargetFlywheelSpeed:", targetSpeed);
+        desiredFlywheelVelocity = Range.scale(distance, ChaosConstants.minDistance, ChaosConstants.maxDistance, ChaosConstants.minFlywheelSpeed, ChaosConstants.maxFlywheelSpeed);
+        panelsTelemetry.addData("TargetFlywheelSpeed:", desiredFlywheelVelocity);
         panelsTelemetry.addData("Counter", counter);
         panelsTelemetry.addData("Counter Stop", counterStop);
-        setFlyWheelMotorVelocity(targetSpeed); //switch to DESIRED velocity
         counter++;
     }
 
