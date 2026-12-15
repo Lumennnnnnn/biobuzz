@@ -192,7 +192,7 @@ public class Robot1 {
     public void shoot(Pose current) {
         double distance = current.distance(getTargetHive());
         // Run the transfer servo
-        setElevatorServo(ChaosConstants.elevatorServoSpeed);
+        desiredElevatorPower = 0.1;
         // Run the flywheel at the correct speed
         desiredFlywheelVelocity = Range.scale(distance, ChaosConstants.minDistance, ChaosConstants.maxDistance, ChaosConstants.minFlywheelSpeed, ChaosConstants.maxFlywheelSpeed);
         panelsTelemetry.addData("TargetFlywheelSpeed:", desiredFlywheelVelocity);

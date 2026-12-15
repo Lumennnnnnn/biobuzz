@@ -62,11 +62,8 @@ public class HunkOJunk extends OpMode {
         }
 
         //Gamepad 2 set actions
-        if (gamepad2.aWasPressed()) {
-            readyToShoot = true;
-        }
-        if (gamepad2.aWasReleased()){
-            readyToShoot = false;
+        if (gamepad2.bWasReleased()) {
+            readyToShoot = !readyToShoot;
         }
         if (readyToShoot) {
             robot.shoot(follower.pose());
@@ -74,12 +71,12 @@ public class HunkOJunk extends OpMode {
             robot.stopShooting();
         }
         robot.setDesiredIntakePower(gamepad2.left_trigger);
-        if(gamepad2.right_trigger> 0.01){
-            robot.setDesiredElevatorPower(0.1);
-        } else {
-            robot.setDesiredElevatorPower(0.0);
-        }
-        //TODO add flywheel functionality
+//        if(gamepad2.right_trigger > 0.01){
+//            robot.setDesiredElevatorPower(0.1);
+//        } else {
+//            robot.setDesiredElevatorPower(0.0);
+//        }
+        //TODO add nectar flywheel functionality
 
         //act functions
         robot.actElevator();
