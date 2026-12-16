@@ -61,13 +61,7 @@ public class HunkOJunk extends OpMode {
         if (gamepad1.yWasReleased()){
             robot.swapActiveHive();
         }
-        if (gamepad1.xWasReleased()){ //this switches our alliance between red and blue. TODO add auto detecting
-            if(robot.getAlliance() == ChaosConstants.Alliance.RED){
-                robot.setMyAlliance(ChaosConstants.Alliance.BLUE);
-            } else {
-                robot.setMyAlliance(ChaosConstants.Alliance.RED);
-            }
-        }
+        // TODO add auto alliance detecting
 
         //Gamepad 2 set actions
         if (gamepad2.bWasReleased()) {

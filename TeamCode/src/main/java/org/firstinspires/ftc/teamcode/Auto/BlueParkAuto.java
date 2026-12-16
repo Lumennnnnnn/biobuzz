@@ -19,11 +19,13 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.Libraries.ChaosConstants;
 import org.firstinspires.ftc.teamcode.Libraries.Drawing;
+import org.firstinspires.ftc.teamcode.Libraries.Robot1;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "BlueParkAuto", group = "Auto")
 public class BlueParkAuto extends OpMode {
     private Follower follower;
+    Robot1 robot = new Robot1();
     private final PoseFactory poseFactory = PoseFactory.degrees();
     @IgnoreConfigurable
     static TelemetryManager telemetryM;
@@ -31,8 +33,8 @@ public class BlueParkAuto extends OpMode {
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
     // Poses
-    private final Pose startPose = poseFactory.of(134, 9, 0);
-    private final Pose parkPose = poseFactory.of(134, 30, 0);
+    private final Pose startPose = poseFactory.of(134, 8.5, 180);
+    private final Pose parkPose = poseFactory.of(134, 30, 180);
 
     // Path methods
 
@@ -55,6 +57,7 @@ public class BlueParkAuto extends OpMode {
         follower.setPose(startPose);
         follower.update();
         Drawing.init();
+        robot.setMyAlliance(ChaosConstants.Alliance.BLUE);
     }
 
     @Override

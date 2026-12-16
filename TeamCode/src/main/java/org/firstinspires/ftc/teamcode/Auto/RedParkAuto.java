@@ -19,11 +19,13 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import org.firstinspires.ftc.teamcode.Libraries.ChaosConstants;
 import org.firstinspires.ftc.teamcode.Libraries.Drawing;
+import org.firstinspires.ftc.teamcode.Libraries.Robot1;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "RedParkAuto", group = "Auto")
 public class RedParkAuto extends OpMode {
     private Follower follower;
+    Robot1 robot = new Robot1();
     private final PoseFactory poseFactory = PoseFactory.degrees();
     @IgnoreConfigurable
     static TelemetryManager telemetryM;
@@ -55,6 +57,7 @@ public class RedParkAuto extends OpMode {
         follower.setPose(startPose);
         follower.update();
         Drawing.init();
+        robot.setMyAlliance(ChaosConstants.Alliance.RED);
     }
 
     @Override
