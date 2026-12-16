@@ -64,6 +64,27 @@ public class HunkOJunk extends OpMode {
                 follower.manual(powers);
             }
         }
+        if (gamepad1.left_trigger > 0.01) {
+            if (gamepad1.left_stick_x>0.01||gamepad1.left_stick_y>0.01||gamepad1.right_stick_x>0.01||gamepad1.left_stick_y<0.01||gamepad1.left_stick_x<0.01||gamepad1.right_stick_x<0.01) {
+                if (robot.getAlliance() == ChaosConstants.Alliance.RED) {
+                    DrivePowers powers = ManualDrive.fieldCentric(
+                            -gamepad1.left_stick_y/2,
+                            -gamepad1.left_stick_x/2,
+                            -gamepad1.right_stick_x/2,
+                            follower.pose().heading()
+                    );
+                    follower.manual(powers);
+                }else{
+                    DrivePowers powers = ManualDrive.fieldCentric(
+                            gamepad1.left_stick_y/2,
+                            gamepad1.left_stick_x/2,
+                            -gamepad1.right_stick_x/2,
+                            follower.pose().heading()
+                    );
+                    follower.manual(powers);
+                }
+            }
+        }
         if(gamepad1.a){
             follower.hold(robot.HiveAim(follower.pose()));
             panelsTelemetry.addData("pointing at target hive", follower.pose());
