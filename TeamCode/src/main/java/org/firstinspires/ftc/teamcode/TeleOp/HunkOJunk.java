@@ -46,13 +46,23 @@ public class HunkOJunk extends OpMode {
     public void loop() {
         //Gamepad 1 set actions
         if (gamepad1.left_stick_x>0.01||gamepad1.left_stick_y>0.01||gamepad1.right_stick_x>0.01||gamepad1.left_stick_y<0.01||gamepad1.left_stick_x<0.01||gamepad1.right_stick_x<0.01) {
-            DrivePowers powers = ManualDrive.fieldCentric(
-                    -gamepad1.left_stick_y,
-                    -gamepad1.left_stick_x,
-                    -gamepad1.right_stick_x,
-                    follower.pose().heading()
-            );
-            follower.manual(powers);
+            if (robot.getAlliance() == ChaosConstants.Alliance.RED) {
+                DrivePowers powers = ManualDrive.fieldCentric(
+                        -gamepad1.left_stick_y,
+                        -gamepad1.left_stick_x,
+                        -gamepad1.right_stick_x,
+                        follower.pose().heading()
+                );
+                follower.manual(powers);
+            }else{
+                DrivePowers powers = ManualDrive.fieldCentric(
+                        gamepad1.left_stick_y,
+                        gamepad1.left_stick_x,
+                        -gamepad1.right_stick_x,
+                        follower.pose().heading()
+                );
+                follower.manual(powers);
+            }
         }
         if(gamepad1.a){
             follower.hold(robot.HiveAim(follower.pose()));
@@ -71,6 +81,9 @@ public class HunkOJunk extends OpMode {
             robot.shoot(follower.pose());
         } else {
             robot.stopShooting();
+        }
+        if (gamepad2.xWasReleased()){
+            robot.setDesiredElevatorPower(-0.1);
         }
         robot.setDesiredIntakePower(gamepad2.left_trigger);
         //TODO add nectar flywheel functionality
