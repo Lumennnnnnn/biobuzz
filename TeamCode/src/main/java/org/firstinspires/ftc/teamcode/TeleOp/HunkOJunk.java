@@ -13,6 +13,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.Libraries.ChaosConstants;
 import org.firstinspires.ftc.teamcode.Libraries.Drawing;
 import org.firstinspires.ftc.teamcode.Libraries.Robot1;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -60,6 +61,13 @@ public class HunkOJunk extends OpMode {
         if (gamepad1.yWasReleased()){
             robot.swapActiveHive();
         }
+        if (gamepad1.xWasReleased()){ //this switches our alliance between red and blue. TODO add auto detecting
+            if(robot.getAlliance() == ChaosConstants.Alliance.RED){
+                robot.setMyAlliance(ChaosConstants.Alliance.BLUE);
+            } else {
+                robot.setMyAlliance(ChaosConstants.Alliance.RED);
+            }
+        }
 
         //Gamepad 2 set actions
         if (gamepad2.bWasReleased()) {
@@ -71,11 +79,6 @@ public class HunkOJunk extends OpMode {
             robot.stopShooting();
         }
         robot.setDesiredIntakePower(gamepad2.left_trigger);
-//        if(gamepad2.right_trigger > 0.01){
-//            robot.setDesiredElevatorPower(0.1);
-//        } else {
-//            robot.setDesiredElevatorPower(0.0);
-//        }
         //TODO add nectar flywheel functionality
 
         //act functions

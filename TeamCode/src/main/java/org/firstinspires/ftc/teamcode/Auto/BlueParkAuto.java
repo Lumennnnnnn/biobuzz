@@ -1,5 +1,10 @@
 package org.firstinspires.ftc.teamcode.Auto;
 
+import static com.pedropathing.api.Paths.line;
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
 import com.bylazar.configurables.annotations.IgnoreConfigurable;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
@@ -11,20 +16,13 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.robocol.TelemetryMessage;
 
-import static com.pedropathing.api.Paths.line;
-import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.groups.Groups.sequential;
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
-
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Libraries.ChaosConstants;
 import org.firstinspires.ftc.teamcode.Libraries.Drawing;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "ParkAuto", group = "Auto")
-public class ParkAuto extends OpMode {
+@Autonomous(name = "BlueParkAuto", group = "Auto")
+public class BlueParkAuto extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     @IgnoreConfigurable
@@ -33,8 +31,8 @@ public class ParkAuto extends OpMode {
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
     // Poses
-    private final Pose startPose = poseFactory.of(9, 78, 0);
-    private final Pose parkPose = poseFactory.of(9, 110, 0);
+    private final Pose startPose = poseFactory.of(134, 9, 0);
+    private final Pose parkPose = poseFactory.of(134, 30, 0);
 
     // Path methods
 

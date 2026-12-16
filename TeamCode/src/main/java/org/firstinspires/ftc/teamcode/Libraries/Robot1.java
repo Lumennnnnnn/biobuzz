@@ -202,8 +202,8 @@ public class Robot1 {
     }
 
     public void stopShooting() {
-        setElevatorServo(0.0);
-        setFlyWheelMotorVelocity(0);
+        desiredElevatorPower = 0.0;
+        desiredFlywheelVelocity = 0.0;
         panelsTelemetry.addData("Counter Stop", counterStop);
         panelsTelemetry.addData("Counter", counter);
         counterStop++;
