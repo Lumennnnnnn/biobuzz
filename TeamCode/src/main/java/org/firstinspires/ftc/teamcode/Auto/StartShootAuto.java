@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.Auto;
 
+import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
+import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.bylazar.configurables.annotations.IgnoreConfigurable;
@@ -9,6 +11,8 @@ import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.utils.Timer;
@@ -18,8 +22,6 @@ import org.firstinspires.ftc.teamcode.Libraries.ChaosConstants;
 import org.firstinspires.ftc.teamcode.Libraries.Drawing;
 import org.firstinspires.ftc.teamcode.Libraries.Robot1;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-
-import java.util.concurrent.TimeUnit;
 
 public class StartShootAuto extends OpMode {
     Robot1 robot;
@@ -32,20 +34,26 @@ public class StartShootAuto extends OpMode {
     static TelemetryManager telemetryM;
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     public Pose startPose;
+    public Pose controlPose;
     public Pose middlePose;
     public Pose endPose;
-    public ChaosConstants.Alliance alliance;
-    private Path parkPath(){return line(startPose, middlePose).linear(startPose, middlePose);}
+    private Path parkPath(){return curve(startPose, controlPose, middlePose).linear(startPose, middlePose);}
     private Path parkPath2(){return line(middlePose, endPose).linear(middlePose, endPose);}
     private Path totalPath(){return Paths.path(parkPath(),parkPath2());}
+    private Command autoRoutine() {
+        return sequential(
+                // Add mechanism commands here.
+                follow(follower, totalPath())
+        );
+    }
 
     @Override
     public void init() {
+        robot.init(hardwareMap);
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
         follower.update();
         Drawing.init();
-        robot.setMyAlliance(alliance);
         state_timer = new Timer();
         Op_mode_timer = new Timer();
         Op_mode_timer.reset();
@@ -58,7 +66,7 @@ public class StartShootAuto extends OpMode {
     public void start() {
         Op_mode_timer.reset();
         autoState = 0;
-        Op_mode_timer.get(TimeUnit.MILLISECONDS);
+        Op_mode_timer.seconds();
     }
 
 
@@ -66,18 +74,22 @@ public class StartShootAuto extends OpMode {
     public void loop() {
         follower.update();
         ChaosConstants.lastPose = follower.pose();
+        telemetry.addData("AutoState", autoState);
+        telemetry.addData("State Timer", state_timer);
+        telemetry.update();
         switch (autoState){
             case 0://Shoots
                 robot.shoot(follower.pose());
-                if (state_timer.get(TimeUnit.SECONDS) > 10) {
+                robot.actAllShooting();
+                if (state_timer.seconds() > 10) {
+                    robot.stopShooting();
+                    robot.actAllShooting();
                     next_state();
                 }
                 break;
-            case 1://drives to park
-                follow(follower, totalPath());
-                if(!follower.following()){
-                    next_state();
-                }
+            case 1://drives to park TODO fix this
+                Scheduler.execute();
+                next_state();
                 break;
         }
     }

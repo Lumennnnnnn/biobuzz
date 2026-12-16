@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.TeleOp;
 
 import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.lastPose;
-import static org.firstinspires.ftc.teamcode.TeleOp.XWing.desiredVelocity;
 
 import com.bylazar.field.Style;
 import com.bylazar.telemetry.PanelsTelemetry;
