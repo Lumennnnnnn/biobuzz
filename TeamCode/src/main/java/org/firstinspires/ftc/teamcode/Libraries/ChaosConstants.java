@@ -10,15 +10,15 @@ public class ChaosConstants {
     public static final Pose blueRightHive = new Pose(84,90);
     public static final Pose blueLeftHive = new Pose(84, 52);
     public static final Pose blueStartShootStart = new Pose(82.5,9,270);
-    public static final Pose blueStartShootControl = new Pose(76,14);
-    public static final Pose blueStartShootMiddle = new Pose(134, 70, 180);
+    public static final Pose blueStartShootMiddle1 = new Pose(82, 20, 220);
+    public static final Pose blueStartShootMiddle2 = new Pose(134, 70, 180);
     public static final Pose blueStartShootEnd = new Pose(134, 45, 180);
     //red poses
     public static final Pose redRightHive = new Pose(57, 52);
     public static final Pose redLeftHive = new Pose(57, 90);
-    public static final Pose redStartShootStart = new Pose(58.5,135,90);
-    public static final Pose redStartShootControl = new Pose(61,117);
-    public static final Pose redStartShootMiddle = new Pose(9, 70, 0);
+    public static final Pose redStartShootStart = new Pose(58.5,134,90);
+    public static final Pose redStartShootMiddle1 = new Pose(59, 120, 45);
+    public static final Pose redStartShootMiddle2 = new Pose(9, 70, 0);
     public static final Pose redStartShootEnd = new Pose(9, 95, 0);
     //other values
     public static double elevatorServoSpeed = 0.1;

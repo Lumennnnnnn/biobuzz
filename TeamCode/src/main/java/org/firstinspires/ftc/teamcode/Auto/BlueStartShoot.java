@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.Auto;
 
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.Libraries.ChaosConstants;
@@ -12,8 +11,8 @@ public class BlueStartShoot extends StartShootAuto{
         super.robot = new Robot1();
         robot.setMyAlliance(ChaosConstants.Alliance.BLUE);
         super.startPose = ChaosConstants.blueStartShootStart;
-        super.controlPose = ChaosConstants.blueStartShootControl;
-        super.middlePose = ChaosConstants.blueStartShootMiddle;
+        super.middlePose1 = ChaosConstants.blueStartShootMiddle1;
+        super.middlePose2 = ChaosConstants.blueStartShootMiddle2;
         super.endPose = ChaosConstants.blueStartShootEnd;
     }
 }

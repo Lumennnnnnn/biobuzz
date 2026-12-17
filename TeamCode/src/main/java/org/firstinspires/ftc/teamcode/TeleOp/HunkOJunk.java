@@ -88,10 +88,6 @@ public class HunkOJunk extends OpMode {
             follower.hold(robot.HiveAim(follower.pose()));
             panelsTelemetry.addData("pointing at target hive", follower.pose());
         }
-        if (gamepad1.yWasReleased()){
-            robot.swapActiveHive();
-        }
-        // TODO add auto alliance detecting
 
         //Gamepad 2 set actions
         if (gamepad2.bWasReleased()) {

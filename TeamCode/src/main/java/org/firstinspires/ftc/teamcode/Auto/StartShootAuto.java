@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Auto;
 
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
+import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -35,11 +36,13 @@ public class StartShootAuto extends OpMode {
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     public Pose startPose;
     public Pose controlPose;
-    public Pose middlePose;
+    public Pose middlePose1;
+    public Pose middlePose2;
     public Pose endPose;
-    private Path parkPath(){return curve(startPose, controlPose, middlePose).linear(startPose, middlePose);}
-    private Path parkPath2(){return line(middlePose, endPose).linear(middlePose, endPose);}
-    private Path totalPath(){return Paths.path(parkPath(),parkPath2());}
+    private Path parkPath(){return line(startPose, middlePose1).linear(startPose, middlePose1);}
+    private Path parkPath2(){return line(middlePose1, middlePose2).linear(middlePose1, middlePose2);}
+    private Path parkPath3(){return line(middlePose2, endPose).linear(middlePose2, endPose);}
+    private Path totalPath(){return Paths.path(parkPath(), parkPath2(), parkPath3());}
     private Command autoRoutine() {
         return sequential(
                 // Add mechanism commands here.
@@ -67,20 +70,20 @@ public class StartShootAuto extends OpMode {
         Op_mode_timer.reset();
         autoState = 0;
         Op_mode_timer.seconds();
+        schedule(autoRoutine());
     }
 
 
     @Override
     public void loop() {
-        follower.update();
         ChaosConstants.lastPose = follower.pose();
         telemetry.addData("AutoState", autoState);
         telemetry.addData("State Timer", state_timer);
         telemetry.update();
         switch (autoState){
             case 0://Shoots
-                robot.shoot(follower.pose());
-                robot.actAllShooting();
+                robot.setFlyWheelMotorVelocity(1315);
+                robot.setElevatorServo(0.1);
                 if (state_timer.seconds() > 10) {
                     robot.stopShooting();
                     robot.actAllShooting();
@@ -88,8 +91,12 @@ public class StartShootAuto extends OpMode {
                 }
                 break;
             case 1://drives to park TODO fix this
+                telemetry.addData("We are in state one", autoState);
                 Scheduler.execute();
-                next_state();
+                follower.update();
+                if (state_timer.seconds() > 10) {
+                    next_state();
+                }
                 break;
         }
     }
