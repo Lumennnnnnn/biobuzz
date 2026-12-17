@@ -82,7 +82,7 @@ public class StartShootAuto extends OpMode {
         telemetry.update();
         switch (autoState){
             case 0://Shoots
-                robot.setFlyWheelMotorVelocity(1315);
+                robot.setFlyWheelMotorVelocity(1300);
                 robot.setElevatorServo(0.1);
                 if (state_timer.seconds() > 10) {
                     robot.stopShooting();
