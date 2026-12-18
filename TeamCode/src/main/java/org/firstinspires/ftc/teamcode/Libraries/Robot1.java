@@ -22,6 +22,7 @@ public class Robot1 {
     double desiredBackRight;
     double desiredBackLeft;
     double desiredFlywheelVelocity;
+    double desiredNectarFlywheelVelocity;
     double desiredIntakePower;
     double desiredElevatorPower;
     private static Alliance myAlliance = Alliance.BLUE; // Default to Blue
@@ -37,6 +38,7 @@ public class Robot1 {
     DcMotor BackRightMotor;
     private DcMotorEx intakeWheelMotor;
     private DcMotorEx flyWheelMotor;
+    private DcMotorEx nectarFlywheelMotor;
     CRServo elevatorServo;
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
@@ -55,7 +57,9 @@ public class Robot1 {
         BackRightMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         FrontRightMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         flyWheelMotor = hardwareMap.get(DcMotorEx.class, "flyWheel");
+        nectarFlywheelMotor = hardwareMap.get(DcMotorEx.class, "nectarFlywheel");
         flyWheelMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+        nectarFlywheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intakeWheelMotor = hardwareMap.get(DcMotorEx.class, "intakeWheel");
         intakeWheelMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         intakeWheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -102,6 +106,9 @@ public class Robot1 {
     }
     public void actFlywheel(){
         flyWheelMotor.setVelocity(desiredFlywheelVelocity);
+    }
+    public void actNectarFlywheel(){
+        nectarFlywheelMotor.setVelocity(desiredNectarFlywheelVelocity);
     }
     public void actIntake() {
         intakeWheelMotor.setPower(desiredIntakePower);
@@ -187,6 +194,9 @@ public class Robot1 {
     public double getDesiredFlywheelVelocity(){
         return desiredFlywheelVelocity;
     }
+    public double getDesiredNectarFlywheelVelocity(){
+        return desiredNectarFlywheelVelocity;
+    }
 
     public void shoot(Pose current) {
         double distance = current.distance(getTargetHive());
@@ -203,6 +213,23 @@ public class Robot1 {
     public void stopShooting() {
         desiredElevatorPower = 0.0;
         desiredFlywheelVelocity = 0.0;
+        panelsTelemetry.addData("Counter Stop", counterStop);
+        panelsTelemetry.addData("Counter", counter);
+        counterStop++;
+    }
+
+    public void shootNectar(Pose current){
+        double distance = current.distance(getTargetHive());
+        // Run the flywheel at the correct speed
+        desiredNectarFlywheelVelocity = Range.scale(distance, ChaosConstants.minDistance, ChaosConstants.maxDistance, ChaosConstants.minNectarFlywheelSpeed, ChaosConstants.maxNectarFlywheelSpeed);
+        panelsTelemetry.addData("TargetNectarFlywheelSpeed:", desiredNectarFlywheelVelocity);
+        panelsTelemetry.addData("Counter", counter);
+        panelsTelemetry.addData("Counter Stop", counterStop);
+        counter++;
+    }
+
+    public void stopShootingNectar(){
+        desiredNectarFlywheelVelocity = 0.0;
         panelsTelemetry.addData("Counter Stop", counterStop);
         panelsTelemetry.addData("Counter", counter);
         counterStop++;

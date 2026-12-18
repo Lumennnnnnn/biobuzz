@@ -24,6 +24,7 @@ public class HunkOJunk extends OpMode {
     Robot1 robot = new Robot1();
     private Follower follower;
     static boolean readyToShoot = false;
+    static boolean readyToShootNectar = false;
 
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
@@ -101,13 +102,21 @@ public class HunkOJunk extends OpMode {
         if (gamepad2.x){
             robot.setDesiredElevatorPower(-0.1);
         }
+        if (gamepad2.aWasReleased()){
+            readyToShootNectar = !readyToShootNectar;
+        }
+        if (readyToShootNectar) {
+            robot.shootNectar(follower.pose());
+        } else {
+            robot.stopShootingNectar();
+        }
         robot.setDesiredIntakePower(gamepad2.left_trigger);
-        //TODO add nectar flywheel functionality
 
         //act functions
         robot.actElevator();
         robot.actFlywheel();
         robot.actIntake();
+        robot.actNectarFlywheel();
 
         //telemetry...if you couldn't tell
         telemetry.addData("Alliance Color", robot.getAlliance());
@@ -123,12 +132,14 @@ public class HunkOJunk extends OpMode {
         telemetry.addData("Elevator Servo power: ", robot.getDesiredElevatorPower());
         telemetry.addData("Intake Speed: ", robot.getDesiredIntakePower());
         telemetry.addData("Flywheel velocity: ", robot.getDesiredFlywheelVelocity());
+        telemetry.addData("Nectar Flywheel velocity", robot.getDesiredNectarFlywheelVelocity());
         telemetry.addData("distance to hive",currentPose.distance(robot.getTargetHive()));
 
         panelsTelemetry.addData("Current Pose: ", currentPoseString);
         panelsTelemetry.addData("Elevator Servo power: ", robot.getDesiredElevatorPower());
         panelsTelemetry.addData("Intake Speed: ", robot.getDesiredIntakePower());
         panelsTelemetry.addData("Flywheel velocity: ", robot.getDesiredFlywheelVelocity());
+        panelsTelemetry.addData("Nectar Flywheel velocity: ", robot.getDesiredNectarFlywheelVelocity());
         panelsTelemetry.addData("distance to hive",robot.distanceFromHive(follower.pose()));
         panelsTelemetry.update(telemetry);
         telemetry.update();
