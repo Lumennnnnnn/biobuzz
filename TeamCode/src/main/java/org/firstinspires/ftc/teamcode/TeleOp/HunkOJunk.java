@@ -98,7 +98,7 @@ public class HunkOJunk extends OpMode {
         } else {
             robot.stopShooting();
         }
-        if (gamepad2.xWasReleased()){
+        if (gamepad2.x){
             robot.setDesiredElevatorPower(-0.1);
         }
         robot.setDesiredIntakePower(gamepad2.left_trigger);
