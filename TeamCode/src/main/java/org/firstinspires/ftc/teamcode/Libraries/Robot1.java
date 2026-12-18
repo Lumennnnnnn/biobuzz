@@ -25,6 +25,7 @@ public class Robot1 {
     double desiredNectarFlywheelVelocity;
     double desiredIntakePower;
     double desiredElevatorPower;
+    double desiredTurbinePower;
     private static Alliance myAlliance = Alliance.BLUE; // Default to Blue
     Pose targetHive = new Pose(0,0);
     private static ActiveHive activeHive = ActiveHive.LEFT;
@@ -40,6 +41,7 @@ public class Robot1 {
     private DcMotorEx flyWheelMotor;
     private DcMotorEx nectarFlywheelMotor;
     CRServo elevatorServo;
+    CRServo turbine;
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
 
@@ -67,6 +69,7 @@ public class Robot1 {
         intakeWheelTicksPerRotation = 145.1;
         elevatorServo = hardwareMap.crservo.get("elevatorServo");
         elevatorServo.setDirection(DcMotorSimple.Direction.FORWARD);
+        turbine = hardwareMap.crservo.get("turbine");
     }
 
     public void resetIMU() {
@@ -115,6 +118,9 @@ public class Robot1 {
     }
     public void actElevator() {
         elevatorServo.setPower(desiredElevatorPower);
+    }
+    public void actTurbine() {
+        turbine.setPower(desiredTurbinePower);
     }
     public Pose HiveAim(Pose currentPose){ //this aims at the hive
         double tX = -(targetHive.x() - currentPose.x());
@@ -185,6 +191,12 @@ public class Robot1 {
     public void setDesiredElevatorPower(double power){
         desiredElevatorPower = power;
     }
+    public void setDesiredTurbinePower(double power) {
+        desiredTurbinePower = power;
+    }
+    public double getDesiredTurbinePower() {
+        return desiredTurbinePower;
+    }
     public double getDesiredElevatorPower() {
         return desiredElevatorPower;
     }
@@ -220,6 +232,8 @@ public class Robot1 {
 
     public void shootNectar(Pose current){
         double distance = current.distance(getTargetHive());
+        //run the transfer servo
+        desiredTurbinePower = 0.1;
         // Run the flywheel at the correct speed
         desiredNectarFlywheelVelocity = Range.scale(distance, ChaosConstants.minDistance, ChaosConstants.maxDistance, ChaosConstants.minNectarFlywheelSpeed, ChaosConstants.maxNectarFlywheelSpeed);
         panelsTelemetry.addData("TargetNectarFlywheelSpeed:", desiredNectarFlywheelVelocity);
@@ -229,6 +243,7 @@ public class Robot1 {
     }
 
     public void stopShootingNectar(){
+        desiredTurbinePower = 0.0;
         desiredNectarFlywheelVelocity = 0.0;
         panelsTelemetry.addData("Counter Stop", counterStop);
         panelsTelemetry.addData("Counter", counter);
