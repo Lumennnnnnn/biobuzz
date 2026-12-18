@@ -136,14 +136,14 @@ public class HunkOJunk extends OpMode {
         telemetry.addData("Elevator Servo power: ", robot.getDesiredElevatorPower());
         telemetry.addData("Intake Speed: ", robot.getDesiredIntakePower());
         telemetry.addData("Flywheel velocity: ", robot.getDesiredFlywheelVelocity());
-        //telemetry.addData("Nectar Flywheel velocity", robot.getDesiredNectarFlywheelVelocity());
+        telemetry.addData("Nectar Flywheel velocity", robot.getDesiredNectarFlywheelVelocity());
         telemetry.addData("distance to hive",currentPose.distance(robot.getTargetHive()));
 
         panelsTelemetry.addData("Current Pose: ", currentPoseString);
         panelsTelemetry.addData("Elevator Servo power: ", robot.getDesiredElevatorPower());
         panelsTelemetry.addData("Intake Speed: ", robot.getDesiredIntakePower());
         panelsTelemetry.addData("Flywheel velocity: ", robot.getDesiredFlywheelVelocity());
-        //panelsTelemetry.addData("Nectar Flywheel velocity: ", robot.getDesiredNectarFlywheelVelocity());
+        panelsTelemetry.addData("Nectar Flywheel velocity: ", robot.getDesiredNectarFlywheelVelocity());
         panelsTelemetry.addData("distance to hive",robot.distanceFromHive(follower.pose()));
         panelsTelemetry.update(telemetry);
         telemetry.update();

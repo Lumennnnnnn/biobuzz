@@ -24,7 +24,7 @@ public class ChaosConstants {
     public static double elevatorServoSpeed = 0.1;
     public static double minFlywheelSpeed = 1150;
     public static double maxFlywheelSpeed = 1400;
-    public static double minDistance = 0;
+    public static double minDistance = 1;
     public static double maxDistance = 65;
     public static double minNectarFlywheelSpeed = 1150;
     public static double maxNectarFlywheelSpeed = 1400;

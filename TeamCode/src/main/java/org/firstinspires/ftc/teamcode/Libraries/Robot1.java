@@ -70,6 +70,7 @@ public class Robot1 {
         elevatorServo = hardwareMap.crservo.get("elevatorServo");
         elevatorServo.setDirection(DcMotorSimple.Direction.FORWARD);
         turbine = hardwareMap.crservo.get("turbine");
+        turbine.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
     public void resetIMU() {
