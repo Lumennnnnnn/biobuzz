@@ -34,7 +34,7 @@ public class RedParkAuto extends OpMode {
 
     // Poses
     private final Pose startPose = poseFactory.of(9, 135.5, 0);
-    private final Pose parkPose = poseFactory.of(9, 110, 0);
+    private final Pose parkPose = poseFactory.of(12, 110, 0);
 
     // Path methods
 

@@ -34,7 +34,7 @@ public class BlueParkAuto extends OpMode {
 
     // Poses
     private final Pose startPose = poseFactory.of(134, 8.5, 180);
-    private final Pose parkPose = poseFactory.of(134, 30, 180);
+    private final Pose parkPose = poseFactory.of(131, 30, 180);
 
     // Path methods
 

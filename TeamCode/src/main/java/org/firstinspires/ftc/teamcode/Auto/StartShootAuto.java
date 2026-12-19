@@ -77,6 +77,7 @@ public class StartShootAuto extends OpMode {
     @Override
     public void loop() {
         ChaosConstants.lastPose = follower.pose();
+        follower.update();//maybe this will work
         telemetry.addData("AutoState", autoState);
         telemetry.addData("State Timer", state_timer);
         telemetry.update();
@@ -93,7 +94,6 @@ public class StartShootAuto extends OpMode {
             case 1://drives to park TODO fix this
                 telemetry.addData("We are in state one", autoState);
                 Scheduler.execute();
-                follower.update();
                 if (state_timer.seconds() > 10) {
                     next_state();
                 }

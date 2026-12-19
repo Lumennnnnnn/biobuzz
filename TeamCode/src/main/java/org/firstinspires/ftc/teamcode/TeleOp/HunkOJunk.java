@@ -26,6 +26,10 @@ public class HunkOJunk extends OpMode {
     private Follower follower;
     static boolean readyToShoot = false;
     static boolean readyToShootNectar = false;
+    static double y1p = 900;
+    static double y2p = 1000;
+    static double y1n = 2400;
+    static double y2n = 2500;
 
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
@@ -125,11 +129,28 @@ public class HunkOJunk extends OpMode {
             robot.setDesiredTurbinePower(-0.1);
         }
         robot.setDesiredIntakePower(gamepad2.left_trigger);
-        if (gamepad2.left_stick_y > 0.01) {
-            robot.setDesiredFlywheelVelocity(Range.scale(gamepad2.left_stick_y, 0,1,700,1700));
+
+        if (gamepad1.dpadUpWasReleased()) {
+            y1p += 100;
+            y2p += 100;
+        }
+        if (gamepad1.dpadDownWasReleased()) {
+            y1p -= 100;
+            y2p -= 100;
+        }
+        if (gamepad1.dpadRightWasReleased()) {
+            y1n += 100;
+            y2n += 100;
+        }
+        if (gamepad1.dpadLeftWasReleased()) {
+            y1n -= 100;
+            y2n -= 100;
+        }
+        if (gamepad2.left_stick_y > 0.01) {//backup manual flywheel control
+            robot.setDesiredFlywheelVelocity(Range.scale(gamepad2.left_stick_y, 0,1,y1p,y2p));
         }
         if (gamepad2.right_stick_y > 0.01) {
-            robot.setDesiredNectarFlywheelVelocity(Range.scale(gamepad2.right_stick_y, 0,1,700,1700));
+            robot.setDesiredNectarFlywheelVelocity(Range.scale(gamepad2.right_stick_y, 0,1,y1n,y2n));
         }
 
         //act functions

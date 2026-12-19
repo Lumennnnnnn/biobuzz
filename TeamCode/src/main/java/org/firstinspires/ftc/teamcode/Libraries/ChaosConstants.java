@@ -24,12 +24,12 @@ public class ChaosConstants {
     public static final Pose redStartShootEnd = new Pose(9, 95, 0);
     //other values
     public static double elevatorServoSpeed = 0.1;
-    public static double minFlywheelSpeed = 950;
-    public static double maxFlywheelSpeed = 1200;
+    public static double minFlywheelSpeed = 1100;
+    public static double maxFlywheelSpeed = 1400;
     public static double minDistance = 1;
     public static double maxDistance = 65;
-    public static double minNectarFlywheelSpeed = 1200;
-    public static double maxNectarFlywheelSpeed = 1500;
+    public static double minNectarFlywheelSpeed = 3000;
+    public static double maxNectarFlywheelSpeed = 5000;
 
     public enum Alliance {
         BLUE,
