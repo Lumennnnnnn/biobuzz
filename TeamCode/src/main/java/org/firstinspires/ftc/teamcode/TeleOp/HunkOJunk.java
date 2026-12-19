@@ -121,9 +121,15 @@ public class HunkOJunk extends OpMode {
         } else {
             robot.stopShootingNectar();
         }
+        if (gamepad2.y){
+            robot.setDesiredTurbinePower(-0.1);
+        }
         robot.setDesiredIntakePower(gamepad2.left_trigger);
         if (gamepad2.left_stick_y > 0.01) {
             robot.setDesiredFlywheelVelocity(Range.scale(gamepad2.left_stick_y, 0,1,700,1700));
+        }
+        if (gamepad2.right_stick_y > 0.01) {
+            robot.setDesiredNectarFlywheelVelocity(Range.scale(gamepad2.right_stick_y, 0,1,700,1700));
         }
 
         //act functions

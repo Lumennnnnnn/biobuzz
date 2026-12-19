@@ -69,7 +69,7 @@ public class Robot1 {
         // 1150 RPM motor is 145.1 ticks per rotation. https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-5-2-1-ratio-24mm-length-8mm-rex-shaft-1150-rpm-3-3-5v-encoder/
         intakeWheelTicksPerRotation = 145.1;
         elevatorServo = hardwareMap.crservo.get("elevatorServo");
-        elevatorServo.setDirection(DcMotorSimple.Direction.FORWARD);
+        elevatorServo.setDirection(DcMotorSimple.Direction.REVERSE);
         turbine = hardwareMap.crservo.get("turbine");
         turbine.setDirection(DcMotorSimple.Direction.REVERSE);
     }
@@ -204,6 +204,9 @@ public class Robot1 {
     }
     public void setDesiredFlywheelVelocity(double velocity){
         desiredFlywheelVelocity = velocity;
+    }
+    public void setDesiredNectarFlywheelVelocity(double velocity){
+        desiredNectarFlywheelVelocity = velocity;
     }
     public double getDesiredFlywheelVelocity(){
         return desiredFlywheelVelocity;
