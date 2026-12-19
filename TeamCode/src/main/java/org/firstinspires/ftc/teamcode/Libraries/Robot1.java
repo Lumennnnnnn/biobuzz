@@ -62,6 +62,7 @@ public class Robot1 {
         nectarFlywheelMotor = hardwareMap.get(DcMotorEx.class, "nectarFlywheel");
         flyWheelMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         nectarFlywheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        flyWheelMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         intakeWheelMotor = hardwareMap.get(DcMotorEx.class, "intakeWheel");
         intakeWheelMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         intakeWheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);

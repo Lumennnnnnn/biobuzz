@@ -11,6 +11,7 @@ import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.Libraries.ChaosConstants;
 import org.firstinspires.ftc.teamcode.Libraries.Drawing;
@@ -92,6 +93,13 @@ public class HunkOJunk extends OpMode {
         if (gamepad1.yWasReleased()){
             robot.swapActiveHive();
         }
+        if (gamepad1.backWasReleased()){
+            if(robot.getAlliance() == ChaosConstants.Alliance.RED){
+                follower.setPose(ChaosConstants.resetRed);
+            } else {
+                follower.setPose(ChaosConstants.resetBlue);
+            }
+        }
 
         //Gamepad 2 set actions
         if (gamepad2.bWasReleased()) {
@@ -114,6 +122,9 @@ public class HunkOJunk extends OpMode {
             robot.stopShootingNectar();
         }
         robot.setDesiredIntakePower(gamepad2.left_trigger);
+        if (gamepad2.left_stick_y > 0.01) {
+            robot.setDesiredFlywheelVelocity(Range.scale(gamepad2.left_stick_y, 0,1,700,1700));
+        }
 
         //act functions
         robot.actElevator();
@@ -145,7 +156,7 @@ public class HunkOJunk extends OpMode {
         panelsTelemetry.addData("Flywheel velocity: ", robot.getDesiredFlywheelVelocity());
         panelsTelemetry.addData("Nectar Flywheel velocity: ", robot.getDesiredNectarFlywheelVelocity());
         panelsTelemetry.addData("distance to hive",robot.distanceFromHive(follower.pose()));
-        panelsTelemetry.update(telemetry);
+        panelsTelemetry.update();
         telemetry.update();
 
         follower.update();
