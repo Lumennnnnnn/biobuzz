@@ -5,16 +5,18 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.Libraries.ProgrammingBoard2;
+import org.firstinspires.ftc.teamcode.Libraries.Robot1;
 
 @TeleOp
 public class flyWheelTest extends OpMode {
-    ProgrammingBoard2 board=new ProgrammingBoard2();
+    Robot1 robot=new Robot1();
 
     double desiredVelocity = 0;
     boolean go = false;
+    boolean doNectar = false;
     @Override
     public void init() {
-        board.init(hardwareMap);
+        robot.init(hardwareMap);
     }
 
     @Override
@@ -36,19 +38,42 @@ public class flyWheelTest extends OpMode {
         }
         desiredVelocity = Range.clip(desiredVelocity, -2500,2500);
         if (go) {
-            board.setFlyWheelMotorVelocity(desiredVelocity);
+            if (doNectar) {
+                robot.setDesiredNectarFlywheelVelocity(desiredVelocity);
+                robot.setDesiredTurbinePower(0.1);
+            } else {
+                robot.setDesiredFlywheelVelocity(desiredVelocity);
+                robot.setDesiredElevatorPower(0.1);
+            }
         } else {
-            board.setFlyWheelMotorVelocity(0);
+            robot.setDesiredFlywheelVelocity(0);
+            robot.setDesiredNectarFlywheelVelocity(0);
+            robot.setDesiredTurbinePower(0);
+            robot.setDesiredElevatorPower(0);
         }
 
         if (gamepad1.b) {
             desiredVelocity = 0;
             go = false;
         }
+        if (gamepad1.y){
+            robot.setDesiredTurbinePower(-0.1);
+        }
+        if (gamepad1.leftBumperWasReleased()){
+            doNectar = !doNectar;
+        }
+        if (gamepad2.x){
+            robot.setDesiredElevatorPower(-0.1);
+        }
+
+        robot.setDesiredIntakePower(gamepad2.left_trigger);
+
+        robot.act();
 
         telemetry.addData("Desired Velocity TPS: ", desiredVelocity);
-        telemetry.addData("Desired Velocity RPM: ", desiredVelocity/board.getFlyWheelTicksPerRotation()*60);
+        telemetry.addData("Desired Velocity RPM: ", desiredVelocity/robot.getFlyWheelTicksPerRotation()*60);
         telemetry.addData("Running:", go);
-        telemetry.addData("Motor rotations", board.getFlyWheelMotorRotations());
+        telemetry.addData("Nectar?", doNectar);
+        telemetry.addData("Motor rotations", robot.getFlyWheelMotorRotations());
     }
 }

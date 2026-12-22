@@ -28,8 +28,8 @@ public class ChaosConstants {
     public static double maxFlywheelSpeed = 1400;
     public static double minDistance = 1;
     public static double maxDistance = 65;
-    public static double minNectarFlywheelSpeed = 3000;
-    public static double maxNectarFlywheelSpeed = 5000;
+    public static double minNectarFlywheelSpeed = 1400;
+    public static double maxNectarFlywheelSpeed = 1900;
 
     public enum Alliance {
         BLUE,

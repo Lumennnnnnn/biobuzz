@@ -254,4 +254,12 @@ public class Robot1 {
         panelsTelemetry.addData("Counter", counter);
         counterStop++;
     }
+
+    public void act() {
+        actElevator();
+        actFlywheel();
+        actIntake();
+        actNectarFlywheel();
+        actTurbine();
+    }
 }

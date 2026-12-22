@@ -154,11 +154,7 @@ public class HunkOJunk extends OpMode {
         }
 
         //act functions
-        robot.actElevator();
-        robot.actFlywheel();
-        robot.actIntake();
-        robot.actNectarFlywheel();
-        robot.actTurbine();
+        robot.act();
 
         //telemetry...if you couldn't tell
         telemetry.addData("Alliance Color", robot.getAlliance());
