@@ -12,8 +12,6 @@ public class BlueStartShoot extends StartShootAuto{
         super.robot = new Robot1();
         robot.setMyAlliance(ChaosConstants.Alliance.BLUE);
         super.startPose = ChaosConstants.blueStartShootStart;
-        super.middlePose1 = ChaosConstants.blueStartShootMiddle1;
-        super.middlePose2 = ChaosConstants.blueStartShootMiddle2;
         super.endPose = ChaosConstants.blueStartShootEnd;
     }
 }
