@@ -27,7 +27,7 @@ public class Robot1 {
     double desiredIntakePower;
     double desiredElevatorPower;
     double desiredTurbinePower;
-    static double desiredPollenExtractorPosition = 0.5;
+    static double desiredPollenExtractorPosition = retractedPollenPosition;
     private static Alliance myAlliance = Alliance.BLUE; // Default to Blue
     Pose targetHive = new Pose(0,0);
     private static ActiveHive activeHive = ActiveHive.LEFT;
@@ -170,8 +170,8 @@ public class Robot1 {
     public void setDesiredNectarFlywheelVelocity(double velocity){ desiredNectarFlywheelVelocity = velocity; }
     public double getDesiredFlywheelVelocity(){ return desiredFlywheelVelocity; }
     public double getDesiredNectarFlywheelVelocity(){ return desiredNectarFlywheelVelocity; }
-    public void DeployPollenExtractor() {  desiredPollenExtractorPosition = 0.44; }
-    public void RetractPollenExtractor() { desiredPollenExtractorPosition = 0.5;  }
+    public void DeployPollenExtractor() {  desiredPollenExtractorPosition = deployedPollenPosition; }
+    public void RetractPollenExtractor() { desiredPollenExtractorPosition = retractedPollenPosition;  }
 
     public void shoot(Pose current) {
         double distance = current.distance(getTargetHive());
