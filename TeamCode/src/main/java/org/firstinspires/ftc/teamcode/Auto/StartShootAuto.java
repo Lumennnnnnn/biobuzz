@@ -52,7 +52,7 @@ public class StartShootAuto extends OpMode {
         return sequential(
                 // Add mechanism commands here.
                 Shoot,
-                Commands.waitMs(100),
+                Commands.waitMs(3000),
                 follow(follower, totalPath())
         );
     }
