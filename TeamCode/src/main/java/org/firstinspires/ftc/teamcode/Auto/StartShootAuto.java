@@ -35,18 +35,6 @@ public class StartShootAuto extends OpMode {
     public Pose startPose;
     public Pose endPose;
     //paths
-    private Path parkPath(){return line(startPose, middlePose1).linear(startPose, middlePose1);}
-    private Path parkPath2(){return line(middlePose1, middlePose2).linear(middlePose1, middlePose2);}
-    private Path parkPath3(){return line(middlePose2, endPose).linear(middlePose2, endPose);}
-    private Path totalPath(){return Paths.path(parkPath(), parkPath2(), parkPath3());}
-    private Command autoRoutine() {
-        return sequential(
-                // Add mechanism commands here.
-                Shoot,
-                Commands.waitMs(3000),
-                follow(follower, totalPath())
-        );
-    }
     private Path parkPath(){return line(startPose, endPose).linear(startPose, endPose);}
 
 
@@ -77,6 +65,7 @@ public class StartShootAuto extends OpMode {
     public void loop() {
         follower.update();
         ChaosConstants.lastPose = follower.pose();
+        telemetry.addData("Heading", follower.pose().heading());
         Drawing.drawDebug(follower);
         switch (autoState){
             case 0://Shoots
