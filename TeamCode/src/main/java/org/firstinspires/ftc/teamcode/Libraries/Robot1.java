@@ -176,7 +176,7 @@ public class Robot1 {
     public void shoot(Pose current) {
         double distance = current.distance(getTargetHive());
         // Run the transfer servo
-        desiredElevatorPower = 0.1;
+        desiredElevatorPower = elevatorServoSpeed;
         // Run the flywheel at the correct speed
         desiredFlywheelVelocity = Range.scale(distance, ChaosConstants.minDistance, ChaosConstants.maxDistance, ChaosConstants.minFlywheelSpeed, ChaosConstants.maxFlywheelSpeed);
         panelsTelemetry.addData("TargetFlywheelSpeed:", desiredFlywheelVelocity);
@@ -191,7 +191,7 @@ public class Robot1 {
     public void shootNectar(Pose current){
         double distance = current.distance(getTargetHive());
         //run the transfer servo
-        desiredTurbinePower = 0.1;
+        desiredTurbinePower = turbineServoSpeed;
         // Run the flywheel at the correct speed
         desiredNectarFlywheelVelocity = Range.scale(distance, ChaosConstants.minDistance, ChaosConstants.maxDistance, ChaosConstants.minNectarFlywheelSpeed, ChaosConstants.maxNectarFlywheelSpeed);
         panelsTelemetry.addData("TargetNectarFlywheelSpeed:", desiredNectarFlywheelVelocity);

@@ -1,6 +1,9 @@
 package org.firstinspires.ftc.teamcode.TeleOp;
 
+import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.elevatorServoSpeed;
+import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.fmt;
 import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.lastPose;
+import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.turbineServoSpeed;
 
 import com.bylazar.field.Style;
 import com.bylazar.telemetry.PanelsTelemetry;
@@ -124,7 +127,7 @@ public class HunkOJunk extends OpMode {
             robot.stopShooting();
         }
         if (gamepad2.x){
-            robot.setDesiredElevatorPower(-0.1);
+            robot.setDesiredElevatorPower(-elevatorServoSpeed);
         }
         if (gamepad2.aWasReleased()){
             readyToShootNectar = !readyToShootNectar;
@@ -135,7 +138,7 @@ public class HunkOJunk extends OpMode {
             robot.stopShootingNectar();
         }
         if (gamepad2.y){
-            robot.setDesiredTurbinePower(-0.1);
+            robot.setDesiredTurbinePower(-turbineServoSpeed);
         }
         robot.setDesiredIntakePower(gamepad2.left_trigger);
 
@@ -166,12 +169,10 @@ public class HunkOJunk extends OpMode {
         robot.act();
 
         //telemetry...if you couldn't tell
-        telemetry.addData("Alliance Color", robot.getAlliance());
+        telemetry.addLine(String.format(Locale.US, "Alliance Color: %s, Active Hive: %s", robot.getAlliance(), robot.getActiveHive()));
         telemetry.addData("Target Hive", robot.getTargetHive());
-        telemetry.addData("Active Hive", robot.getActiveHive());
-        panelsTelemetry.addData("Alliance Color", robot.getAlliance());
         panelsTelemetry.addData("Target Hive", robot.getTargetHive());
-        panelsTelemetry.addData("Active Hive", robot.getActiveHive());
+        panelsTelemetry.addLine(String.format(Locale.US, "Alliance Color: %s, Active Hive: %s", robot.getAlliance(), robot.getActiveHive()));
 
         Pose currentPose = follower.pose();
         String currentPoseString = String.format(Locale.ENGLISH, "%.2f X, %.2f Y, %.2f Θ", currentPose.x(),currentPose.y(),Math.toDegrees(currentPose.heading()));
@@ -180,14 +181,14 @@ public class HunkOJunk extends OpMode {
         telemetry.addData("Intake Speed: ", robot.getDesiredIntakePower());
         telemetry.addData("Flywheel velocity: ", robot.getDesiredFlywheelVelocity());
         telemetry.addData("Nectar Flywheel velocity", robot.getDesiredNectarFlywheelVelocity());
-        telemetry.addData("distance to hive",currentPose.distance(robot.getTargetHive()));
+        telemetry.addData("Distance to hive",currentPose.distance(robot.getTargetHive()));
 
         panelsTelemetry.addData("Current Pose: ", currentPoseString);
         panelsTelemetry.addData("Elevator Servo power: ", robot.getDesiredElevatorPower());
-        panelsTelemetry.addData("Intake Speed: ", robot.getDesiredIntakePower());
-        panelsTelemetry.addData("Flywheel velocity: ", robot.getDesiredFlywheelVelocity());
-        panelsTelemetry.addData("Nectar Flywheel velocity: ", robot.getDesiredNectarFlywheelVelocity());
-        panelsTelemetry.addData("distance to hive",robot.distanceFromHive(follower.pose()));
+        panelsTelemetry.addData("Intake Speed: ", fmt(robot.getDesiredIntakePower()));
+        panelsTelemetry.addData("Flywheel velocity: ", fmt(robot.getDesiredFlywheelVelocity()));
+        panelsTelemetry.addData("Nectar Flywheel velocity: ", fmt(robot.getDesiredNectarFlywheelVelocity()));
+        panelsTelemetry.addData("distance to hive",fmt(robot.distanceFromHive(follower.pose())));
         panelsTelemetry.update();
         telemetry.update();
 

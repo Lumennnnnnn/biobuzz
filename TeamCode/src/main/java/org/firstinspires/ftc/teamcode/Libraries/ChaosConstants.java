@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.Libraries;
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.math.Pose;
 
+import java.util.Locale;
+
 @Configurable
 public class ChaosConstants {
     public static Pose lastPose = new Pose(0,0,0);
@@ -20,6 +22,7 @@ public class ChaosConstants {
     public static final Pose redStartShootEnd = new Pose(9, 92, 0);
     //other values
     public static double elevatorServoSpeed = 0.1;
+    public static double turbineServoSpeed = 0.1;
     public static double minFlywheelSpeed = 1100;
     public static double maxFlywheelSpeed = 1400;
     public static double minDistance = 1;
@@ -42,5 +45,7 @@ public class ChaosConstants {
     public static final double flyWheelTicksPerRotation = 28;
     // 1150 RPM motor is 145.1 ticks per rotation. https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-5-2-1-ratio-24mm-length-8mm-rex-shaft-1150-rpm-3-3-5v-encoder/
     public static double intakeWheelTicksPerRotation = 145.1;
-
+    public static String fmt(double d) {
+        return String.format(Locale.US, "%05.2f", d);
+    }
 }
