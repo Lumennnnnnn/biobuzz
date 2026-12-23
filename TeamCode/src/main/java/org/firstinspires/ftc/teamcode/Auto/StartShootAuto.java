@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.Auto;
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -14,6 +15,7 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.ivy.commands.Commands;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.utils.Timer;
@@ -25,6 +27,7 @@ import org.firstinspires.ftc.teamcode.Libraries.Robot1;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class StartShootAuto extends OpMode {
+    //init stuff
     Robot1 robot;
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
@@ -32,13 +35,15 @@ public class StartShootAuto extends OpMode {
     private Timer Op_mode_timer;
     private int autoState = 0;
     @IgnoreConfigurable
+    //telemetry
     static TelemetryManager telemetryM;
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
+    //poses
     public Pose startPose;
-    public Pose controlPose;
     public Pose middlePose1;
     public Pose middlePose2;
     public Pose endPose;
+    //paths
     private Path parkPath(){return line(startPose, middlePose1).linear(startPose, middlePose1);}
     private Path parkPath2(){return line(middlePose1, middlePose2).linear(middlePose1, middlePose2);}
     private Path parkPath3(){return line(middlePose2, endPose).linear(middlePose2, endPose);}
@@ -46,12 +51,26 @@ public class StartShootAuto extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 // Add mechanism commands here.
+                Shoot,
+                Commands.waitMs(100),
                 follow(follower, totalPath())
         );
     }
 
+    Command Shoot = Command.build() //setting the shoot command
+            .setExecute(() -> {
+                // executed on execute
+                robot.setFlyWheelMotorVelocity(1300);
+                robot.setElevatorServo(0.1);
+            })
+            .setEnd(endCondition -> {
+                // executed on end
+                robot.stopShooting();
+                robot.actAllShooting();
+            })
+            .requiring(/* requirements */robot);
     @Override
-    public void init() {
+    public void init() { //actual init
         robot.init(hardwareMap);
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
@@ -70,34 +89,15 @@ public class StartShootAuto extends OpMode {
         Op_mode_timer.reset();
         autoState = 0;
         Op_mode_timer.seconds();
-        schedule(autoRoutine());
+        Scheduler.schedule(autoRoutine());
     }
 
 
     @Override
     public void loop() {
         ChaosConstants.lastPose = follower.pose();
-        follower.update();//maybe this will work
-        telemetry.addData("AutoState", autoState);
+        Scheduler.execute();//acts like follow.update sort of?
         telemetry.addData("State Timer", state_timer);
         telemetry.update();
-        switch (autoState){
-            case 0://Shoots
-                robot.setFlyWheelMotorVelocity(1300);
-                robot.setElevatorServo(0.1);
-                if (state_timer.seconds() > 10) {
-                    robot.stopShooting();
-                    robot.actAllShooting();
-                    next_state();
-                }
-                break;
-            case 1://drives to park TODO fix this
-                telemetry.addData("We are in state one", autoState);
-                Scheduler.execute();
-                if (state_timer.seconds() > 10) {
-                    next_state();
-                }
-                break;
-        }
     }
 }

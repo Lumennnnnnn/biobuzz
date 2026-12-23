@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.Libraries.ChaosConstants;
 import org.firstinspires.ftc.teamcode.Libraries.Robot1;
-@Disabled
+
 @Autonomous(name = "RedStartShoot", group = "Auto")
 public class RedStartShoot extends StartShootAuto{
     public RedStartShoot(){

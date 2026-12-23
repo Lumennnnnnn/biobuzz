@@ -6,7 +6,7 @@ import com.pedropathing.math.Pose;
 @Configurable
 public class ChaosConstants {
     public static Pose lastPose = new Pose(0,0,0);
-    //blue poses
+    //blue poses TODO fix the poses
     public static final Pose blueRightHive = new Pose(84,90);
     public static final Pose blueLeftHive = new Pose(84, 52);
     public static final Pose resetBlue = new Pose(134, 8.5, 180);
