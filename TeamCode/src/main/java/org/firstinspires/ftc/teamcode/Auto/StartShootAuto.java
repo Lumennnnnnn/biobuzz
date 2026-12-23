@@ -66,7 +66,7 @@ public class StartShootAuto extends OpMode {
             .setEnd(endCondition -> {
                 // executed on end
                 robot.stopShooting();
-                robot.actAllShooting();
+                robot.act();
             })
             .requiring(/* requirements */robot);
     @Override

@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.Libraries.Robot1;
 public class flyWheelTest extends OpMode {
     Robot1 robot=new Robot1();
 
-    double desiredVelocity = 0;
+    double desiredVelocity = 1400;
     boolean go = false;
     boolean doNectar = false;
     @Override
@@ -53,7 +53,7 @@ public class flyWheelTest extends OpMode {
         }
 
         if (gamepad1.b) {
-            desiredVelocity = 0;
+            desiredVelocity = 1400;
             go = false;
         }
         if (gamepad1.y){
@@ -62,11 +62,11 @@ public class flyWheelTest extends OpMode {
         if (gamepad1.leftBumperWasReleased()){
             doNectar = !doNectar;
         }
-        if (gamepad2.x){
+        if (gamepad1.x){
             robot.setDesiredElevatorPower(-0.1);
         }
 
-        robot.setDesiredIntakePower(gamepad2.left_trigger);
+        robot.setDesiredIntakePower(gamepad1.left_trigger);
 
         robot.act();
 

@@ -29,8 +29,6 @@ public class Robot1 {
     private static Alliance myAlliance = Alliance.BLUE; // Default to Blue
     Pose targetHive = new Pose(0,0);
     private static ActiveHive activeHive = ActiveHive.LEFT;
-    int counter = 0;
-    int counterStop = 0;
 
     IMU IMU;
     DcMotor FrontLeftMotor;
@@ -78,25 +76,10 @@ public class Robot1 {
         IMU.resetYaw();
     }//this can be helpful
 
-    public void setDesiredBackLeft(double desiredBackLeft) {
-        this.desiredBackLeft = desiredBackLeft;
-    }
-
-    public void setDesiredBackRight(double desiredBackRight) {
-        this.desiredBackRight = desiredBackRight;
-    }
-
-    public void setDesiredFrontLeft(double desiredFrontLeft) {
-        this.desiredFrontLeft = desiredFrontLeft;
-    }
-
-    public void setDesiredFrontRight(double desiredFrontRight) {
-        this.desiredFrontRight = desiredFrontRight;
-    }
-
-    public void motorTest(DcMotor motor, double power) {
-        motor.setPower(power);
-    }
+    public void setDesiredBackLeft(double desiredBackLeft) {     this.desiredBackLeft   = desiredBackLeft; }
+    public void setDesiredBackRight(double desiredBackRight) {   this.desiredBackRight  = desiredBackRight; }
+    public void setDesiredFrontLeft(double desiredFrontLeft) {   this.desiredFrontLeft  = desiredFrontLeft; }
+    public void setDesiredFrontRight(double desiredFrontRight) { this.desiredFrontRight = desiredFrontRight; }
 
     public void actDriveMotors() { //act drive function
         FrontRightMotor.setPower(desiredFrontRight);
@@ -104,26 +87,19 @@ public class Robot1 {
         BackRightMotor.setPower(desiredBackRight);
         BackLeftMotor.setPower(desiredBackLeft);
     }
-    public void actAllShooting() {
+    public void actFlywheel(){ flyWheelMotor.setVelocity(desiredFlywheelVelocity); }
+    public void actNectarFlywheel(){ nectarFlywheelMotor.setVelocity(desiredNectarFlywheelVelocity);    }
+    public void actIntake() { intakeWheelMotor.setPower(desiredIntakePower); }
+    public void actElevator() { elevatorServo.setPower(desiredElevatorPower); }
+    public void actTurbine() { turbine.setPower(desiredTurbinePower); }
+    public void act() {
+        actElevator();
         actFlywheel();
         actIntake();
-        actElevator();
+        actNectarFlywheel();
+        actTurbine();
     }
-    public void actFlywheel(){
-        flyWheelMotor.setVelocity(desiredFlywheelVelocity);
-    }
-    public void actNectarFlywheel(){
-        nectarFlywheelMotor.setVelocity(desiredNectarFlywheelVelocity);
-    }
-    public void actIntake() {
-        intakeWheelMotor.setPower(desiredIntakePower);
-    }
-    public void actElevator() {
-        elevatorServo.setPower(desiredElevatorPower);
-    }
-    public void actTurbine() {
-        turbine.setPower(desiredTurbinePower);
-    }
+
     public Pose HiveAim(Pose currentPose){ //this aims at the hive
         double tX = -(targetHive.x() - currentPose.x());
         double tY = -(targetHive.y() - currentPose.y());
@@ -169,51 +145,24 @@ public class Robot1 {
             }
         }
     }
-    public void setFlyWheelMotorSpeed(double speed){ //this sets the flywheel speed
-        flyWheelMotor.setPower(speed);
-    }
+
     public void setFlyWheelMotorVelocity(double velocity) { flyWheelMotor.setVelocity(velocity);} //sets flywheel velocity
     public void setIntakeMotorSpeed(double speed){ intakeWheelMotor.setPower(speed); } //sets the intake motor speed
     public void setIntakeMotorVelocity(double velocityTPS) { intakeWheelMotor.setVelocity(velocityTPS);}
-    public double getFlyWheelMotorRotations(){
-        return flyWheelMotor.getCurrentPosition() / flyWheelTicksPerRotation;
-    }
+    public double getFlyWheelMotorRotations(){ return flyWheelMotor.getCurrentPosition() / flyWheelTicksPerRotation; }
     public double getFlyWheelTicksPerRotation() { return flyWheelTicksPerRotation; }
     public double getIntakeWheelTicksPerRotation() { return intakeWheelTicksPerRotation; }
-    public void setElevatorServo(double speed){
-            elevatorServo.setPower(speed);
-    }
-
-    public void setDesiredIntakePower(double power){
-        desiredIntakePower = power;
-    }
-    public double getDesiredIntakePower(){
-        return desiredIntakePower;
-    }
-    public void setDesiredElevatorPower(double power){
-        desiredElevatorPower = power;
-    }
-    public void setDesiredTurbinePower(double power) {
-        desiredTurbinePower = power;
-    }
-    public double getDesiredTurbinePower() {
-        return desiredTurbinePower;
-    }
-    public double getDesiredElevatorPower() {
-        return desiredElevatorPower;
-    }
-    public void setDesiredFlywheelVelocity(double velocity){
-        desiredFlywheelVelocity = velocity;
-    }
-    public void setDesiredNectarFlywheelVelocity(double velocity){
-        desiredNectarFlywheelVelocity = velocity;
-    }
-    public double getDesiredFlywheelVelocity(){
-        return desiredFlywheelVelocity;
-    }
-    public double getDesiredNectarFlywheelVelocity(){
-        return desiredNectarFlywheelVelocity;
-    }
+    public void setElevatorServo(double speed){ elevatorServo.setPower(speed); }
+    public void setDesiredIntakePower(double power){ desiredIntakePower = power; }
+    public double getDesiredIntakePower(){    return desiredIntakePower; }
+    public void setDesiredElevatorPower(double power){ desiredElevatorPower = power; }
+    public void setDesiredTurbinePower(double power) { desiredTurbinePower = power; }
+    public double getDesiredTurbinePower() { return desiredTurbinePower; }
+    public double getDesiredElevatorPower() { return desiredElevatorPower; }
+    public void setDesiredFlywheelVelocity(double velocity){ desiredFlywheelVelocity = velocity; }
+    public void setDesiredNectarFlywheelVelocity(double velocity){ desiredNectarFlywheelVelocity = velocity; }
+    public double getDesiredFlywheelVelocity(){ return desiredFlywheelVelocity; }
+    public double getDesiredNectarFlywheelVelocity(){ return desiredNectarFlywheelVelocity; }
 
     public void shoot(Pose current) {
         double distance = current.distance(getTargetHive());
@@ -222,17 +171,12 @@ public class Robot1 {
         // Run the flywheel at the correct speed
         desiredFlywheelVelocity = Range.scale(distance, ChaosConstants.minDistance, ChaosConstants.maxDistance, ChaosConstants.minFlywheelSpeed, ChaosConstants.maxFlywheelSpeed);
         panelsTelemetry.addData("TargetFlywheelSpeed:", desiredFlywheelVelocity);
-        panelsTelemetry.addData("Counter", counter);
-        panelsTelemetry.addData("Counter Stop", counterStop);
-        counter++;
     }
 
     public void stopShooting() {
         desiredElevatorPower = 0.0;
         desiredFlywheelVelocity = 0.0;
-        panelsTelemetry.addData("Counter Stop", counterStop);
-        panelsTelemetry.addData("Counter", counter);
-        counterStop++;
+
     }
 
     public void shootNectar(Pose current){
@@ -242,24 +186,12 @@ public class Robot1 {
         // Run the flywheel at the correct speed
         desiredNectarFlywheelVelocity = Range.scale(distance, ChaosConstants.minDistance, ChaosConstants.maxDistance, ChaosConstants.minNectarFlywheelSpeed, ChaosConstants.maxNectarFlywheelSpeed);
         panelsTelemetry.addData("TargetNectarFlywheelSpeed:", desiredNectarFlywheelVelocity);
-        panelsTelemetry.addData("Counter", counter);
-        panelsTelemetry.addData("Counter Stop", counterStop);
-        counter++;
     }
 
     public void stopShootingNectar(){
         desiredTurbinePower = 0.0;
         desiredNectarFlywheelVelocity = 0.0;
-        panelsTelemetry.addData("Counter Stop", counterStop);
-        panelsTelemetry.addData("Counter", counter);
-        counterStop++;
     }
 
-    public void act() {
-        actElevator();
-        actFlywheel();
-        actIntake();
-        actNectarFlywheel();
-        actTurbine();
-    }
+
 }
