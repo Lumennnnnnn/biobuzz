@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 
 import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.*;
@@ -26,6 +27,7 @@ public class Robot1 {
     double desiredIntakePower;
     double desiredElevatorPower;
     double desiredTurbinePower;
+    static double desiredPollenExtractorPosition = 0.5;
     private static Alliance myAlliance = Alliance.BLUE; // Default to Blue
     Pose targetHive = new Pose(0,0);
     private static ActiveHive activeHive = ActiveHive.LEFT;
@@ -40,6 +42,7 @@ public class Robot1 {
     private DcMotorEx nectarFlywheelMotor;
     CRServo elevatorServo;
     CRServo turbine;
+    Servo pollenExtractor;
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
 
@@ -70,6 +73,8 @@ public class Robot1 {
         elevatorServo.setDirection(DcMotorSimple.Direction.REVERSE);
         turbine = hardwareMap.crservo.get("turbine");
         turbine.setDirection(DcMotorSimple.Direction.REVERSE);
+        pollenExtractor = hardwareMap.servo.get("pollenExtractor");
+
     }
 
     public void resetIMU() {
@@ -92,12 +97,14 @@ public class Robot1 {
     public void actIntake() { intakeWheelMotor.setPower(desiredIntakePower); }
     public void actElevator() { elevatorServo.setPower(desiredElevatorPower); }
     public void actTurbine() { turbine.setPower(desiredTurbinePower); }
+    public void actPollenExtractor() {pollenExtractor.setPosition(desiredPollenExtractorPosition);}
     public void act() {
         actElevator();
         actFlywheel();
         actIntake();
         actNectarFlywheel();
         actTurbine();
+        actPollenExtractor();
     }
 
     public Pose HiveAim(Pose currentPose){ //this aims at the hive
@@ -163,6 +170,8 @@ public class Robot1 {
     public void setDesiredNectarFlywheelVelocity(double velocity){ desiredNectarFlywheelVelocity = velocity; }
     public double getDesiredFlywheelVelocity(){ return desiredFlywheelVelocity; }
     public double getDesiredNectarFlywheelVelocity(){ return desiredNectarFlywheelVelocity; }
+    public void DeployPollenExtractor() {  desiredPollenExtractorPosition = 0.44; }
+    public void RetractPollenExtractor() { desiredPollenExtractorPosition = 0.5;  }
 
     public void shoot(Pose current) {
         double distance = current.distance(getTargetHive());

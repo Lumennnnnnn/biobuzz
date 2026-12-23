@@ -26,6 +26,7 @@ public class HunkOJunk extends OpMode {
     private Follower follower;
     static boolean readyToShoot = false;
     static boolean readyToShootNectar = false;
+    static boolean deployPollenExtractor = false;
     static double y1p = 900;
     static double y2p = 1000;
     static double y1n = 2400;
@@ -102,6 +103,14 @@ public class HunkOJunk extends OpMode {
                 follower.setPose(ChaosConstants.resetRed);
             } else {
                 follower.setPose(ChaosConstants.resetBlue);
+            }
+        }
+        if (gamepad1.rightBumperWasReleased()) {
+            deployPollenExtractor = !deployPollenExtractor;
+            if (deployPollenExtractor) {
+                robot.DeployPollenExtractor();
+            } else {
+                robot.RetractPollenExtractor();
             }
         }
 
