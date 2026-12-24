@@ -11,15 +11,15 @@ public class ChaosConstants {
     //blue poses TODO fix the poses
     public static final Pose blueRightHive = new Pose(84,90);
     public static final Pose blueLeftHive = new Pose(84, 52);
-    public static final Pose resetBlue = new Pose(134, 8.5, 180);
-    public static final Pose blueStartShootStart = new Pose(86,134,90);
-    public static final Pose blueStartShootEnd = new Pose(133, 45, 180);
+    public static final Pose resetBlue = new Pose(134, 8.5, Math.toRadians(180));
+    public static final Pose blueStartShootStart = new Pose(86,134,Math.toRadians(90));
+    public static final Pose blueStartShootEnd = new Pose(133, 45, Math.toRadians(180));
     //red poses
     public static final Pose redRightHive = new Pose(57, 52);
     public static final Pose redLeftHive = new Pose(57, 90);
-    public static final Pose resetRed = new Pose (9, 135.5, 0);
-    public static final Pose redStartShootStart = new Pose(55,9,270);
-    public static final Pose redStartShootEnd = new Pose(9, 92, 0);
+    public static final Pose resetRed = new Pose (9, 135.5, Math.toRadians(0));
+    public static final Pose redStartShootStart = new Pose(55,9,Math.toRadians(270));
+    public static final Pose redStartShootEnd = new Pose(9, 92, Math.toRadians(0));
     //other values
     public static double elevatorServoSpeed = 0.1;
     public static double turbineServoSpeed = 0.1;
