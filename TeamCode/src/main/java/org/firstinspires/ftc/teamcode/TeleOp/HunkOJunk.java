@@ -169,28 +169,20 @@ public class HunkOJunk extends OpMode {
         robot.act();
 
         //telemetry...if you couldn't tell
-        telemetry.addLine(String.format(Locale.US, "Alliance Color: %s, Active Hive: %s", robot.getAlliance(), robot.getActiveHive()));
-        telemetry.addData("Target Hive", robot.getTargetHive());
         panelsTelemetry.addData("Target Hive", robot.getTargetHive());
         panelsTelemetry.addLine(String.format(Locale.US, "Alliance Color: %s, Active Hive: %s", robot.getAlliance(), robot.getActiveHive()));
 
         Pose currentPose = follower.pose();
         String currentPoseString = String.format(Locale.ENGLISH, "%.2f X, %.2f Y, %.2f Θ", currentPose.x(),currentPose.y(),Math.toDegrees(currentPose.heading()));
-        telemetry.addData("Current Pose: ", currentPoseString);
-        telemetry.addData("Elevator Servo power: ", robot.getDesiredElevatorPower());
-        telemetry.addData("Intake Speed: ", robot.getDesiredIntakePower());
-        telemetry.addData("Flywheel velocity: ", robot.getDesiredFlywheelVelocity());
-        telemetry.addData("Nectar Flywheel velocity", robot.getDesiredNectarFlywheelVelocity());
-        telemetry.addData("Distance to hive",currentPose.distance(robot.getTargetHive()));
-
         panelsTelemetry.addData("Current Pose: ", currentPoseString);
         panelsTelemetry.addData("Elevator Servo power: ", robot.getDesiredElevatorPower());
+        panelsTelemetry.addData("Turbine Servo power: ", robot.getDesiredTurbinePower());
         panelsTelemetry.addData("Intake Speed: ", fmt(robot.getDesiredIntakePower()));
         panelsTelemetry.addData("Flywheel velocity: ", fmt(robot.getDesiredFlywheelVelocity()));
         panelsTelemetry.addData("Nectar Flywheel velocity: ", fmt(robot.getDesiredNectarFlywheelVelocity()));
-        panelsTelemetry.addData("distance to hive",fmt(robot.distanceFromHive(follower.pose())));
-        panelsTelemetry.update();
-        telemetry.update();
+        panelsTelemetry.addData("Distance to hive",fmt(robot.distanceFromHive(follower.pose())));
+        panelsTelemetry.addData("Pollen Extractor Position", robot.getDesiredPollenExtractorPosition());
+        panelsTelemetry.update(telemetry);
 
         follower.update();
         Drawing.drawDebug(follower);

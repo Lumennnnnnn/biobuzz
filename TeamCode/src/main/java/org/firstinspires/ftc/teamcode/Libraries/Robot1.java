@@ -172,6 +172,7 @@ public class Robot1 {
     public double getDesiredNectarFlywheelVelocity(){ return desiredNectarFlywheelVelocity; }
     public void DeployPollenExtractor() {  desiredPollenExtractorPosition = deployedPollenPosition; }
     public void RetractPollenExtractor() { desiredPollenExtractorPosition = retractedPollenPosition;  }
+    public double getDesiredPollenExtractorPosition() { return desiredPollenExtractorPosition; }
 
     public void shoot(Pose current) {
         double distance = current.distance(getTargetHive());
