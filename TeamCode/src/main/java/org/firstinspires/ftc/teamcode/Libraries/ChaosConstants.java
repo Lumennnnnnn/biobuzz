@@ -30,8 +30,8 @@ public class ChaosConstants {
     public static double minNectarFlywheelSpeed = 1600;
     public static double maxNectarFlywheelSpeed = 1900;
 
-    public static double deployedPollenPosition = 0.52;
-    public static double retractedPollenPosition = 0.45;
+    public static double deployedPollenPosition = 0.57;
+    public static double retractedPollenPosition = 0.1;
 
     public enum Alliance {
         BLUE,
