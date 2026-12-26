@@ -98,8 +98,12 @@ public class HunkOJunk extends OpMode {
             follower.hold(robot.HiveAim(follower.pose()));
             panelsTelemetry.addData("pointing at target hive", follower.pose());
         }
-        if (gamepad1.yWasReleased()){
+        if (gamepad1.xWasReleased()){
             robot.swapActiveHive();
+        }
+        if (gamepad1.y) {
+            // Go to the closest flower
+            follower.hold(robot.closestFlowerPose(follower.pose()));
         }
         if (gamepad1.backWasReleased()){
             if(robot.getAlliance() == ChaosConstants.Alliance.RED){

@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.Libraries;
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.math.Pose;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 
 @Configurable
@@ -20,7 +22,13 @@ public class ChaosConstants {
     public static final Pose resetRed = new Pose (9, 135.5, Math.toRadians(0));
     public static final Pose redStartShootStart = new Pose(55,9,Math.toRadians(270));
     public static final Pose redStartShootEnd = new Pose(9, 92, Math.toRadians(0));
-    //other values
+    // Flower positions
+    public static final Pose flower1 = new Pose(93.6, 24, Math.toRadians(270));
+    public static final Pose flower2 = new Pose(25, 47, Math.toRadians(180));
+    public static final Pose flower3 = new Pose(46, 120, Math.toRadians(90));
+    public static final Pose flower4 = new Pose(117, 97, Math.toRadians(0));
+    public static List<Pose> flowers = List.of(flower1,flower2,flower3,flower4);
+            //other values
     public static double elevatorServoSpeed = 0.1;
     public static double turbineServoSpeed = 0.1;
     public static double minFlywheelSpeed = 1100;

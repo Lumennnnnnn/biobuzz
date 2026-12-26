@@ -204,4 +204,17 @@ public class Robot1 {
     }
 
 
+    public Pose closestFlowerPose(Pose pose) {
+        // Find the closest flower to pose
+        double minDistanceToFlower = 1000;
+        Pose minPoseToFlower = new Pose(0,0,0);
+        for (Pose f : flowers) {
+            double myDistance = f.distance(pose);
+            if (myDistance < minDistanceToFlower) {
+                minPoseToFlower = f;
+                minDistanceToFlower = myDistance;
+            }
+        }
+        return minPoseToFlower;
+    }
 }
