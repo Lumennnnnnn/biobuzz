@@ -101,10 +101,7 @@ public class HunkOJunk extends OpMode {
         if (gamepad1.xWasReleased()){
             robot.swapActiveHive();
         }
-        if (gamepad1.y) {
-            // Go to the closest flower
-            follower.hold(robot.closestFlowerPose(follower.pose()));
-        }
+
         if (gamepad1.backWasReleased()){
             if(robot.getAlliance() == ChaosConstants.Alliance.RED){
                 follower.setPose(ChaosConstants.resetRed);
@@ -167,6 +164,19 @@ public class HunkOJunk extends OpMode {
         }
         if (gamepad2.right_stick_y > 0.01) {
             robot.setDesiredNectarFlywheelVelocity(Range.scale(gamepad2.right_stick_y, 0,1,y1n,y2n));
+        }
+
+        if (gamepad1.y) {
+            // Go to the closest flower
+            follower.hold(robot.closestFlowerPose(follower.pose()));
+            // And deploy the Pollen Extractor
+            robot.DeployPollenExtractor();
+            // And spin the intake
+            robot.setDesiredIntakePower(1);
+        }
+        if (gamepad1.yWasReleased()) {
+            robot.RetractPollenExtractor();
+            //robot.setDesiredIntakePower(0); // Not needed because it will listen to the unpressed trigger button
         }
 
         //act functions
