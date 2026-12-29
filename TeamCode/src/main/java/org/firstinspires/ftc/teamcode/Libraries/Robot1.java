@@ -74,6 +74,7 @@ public class Robot1 {
         turbine = hardwareMap.crservo.get("turbine");
         turbine.setDirection(DcMotorSimple.Direction.REVERSE);
         pollenExtractor = hardwareMap.servo.get("pollenExtractor");
+        updateTargetPose();
 
     }
 
