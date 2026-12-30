@@ -10,18 +10,24 @@ import java.util.Locale;
 @Configurable
 public class ChaosConstants {
     public static Pose lastPose = new Pose(0,0,0);
-    //blue poses TODO fix the poses
+    //blue poses TODO fix the auto poses
     public static final Pose blueRightHive = new Pose(84,90);
     public static final Pose blueLeftHive = new Pose(84, 52);
     public static final Pose resetBlue = new Pose(134, 8.5, Math.toRadians(180));
     public static final Pose blueStartShootStart = new Pose(86,134,Math.toRadians(90));
     public static final Pose blueStartShootEnd = new Pose(133, 45, Math.toRadians(180));
+    public static final Pose blueCornerStart = new Pose(134, 8.5, Math.toRadians(180));
+    public static final Pose blueCornerShoot = new Pose(86,21, Math.toRadians(270));
+    public static final Pose blueCornerEnd = new Pose(131, 30, Math.toRadians(180));
     //red poses
     public static final Pose redRightHive = new Pose(57, 52);
     public static final Pose redLeftHive = new Pose(57, 90);
     public static final Pose resetRed = new Pose (9, 135.5, Math.toRadians(0));
     public static final Pose redStartShootStart = new Pose(55,9,Math.toRadians(270));
     public static final Pose redStartShootEnd = new Pose(9, 92, Math.toRadians(0));
+    public static final Pose redCornerStart = new Pose(9, 135.5, Math.toRadians(0));
+    public static final Pose redCornerShoot = new Pose(58,120, Math.toRadians(90));
+    public static final Pose redCornerEnd = new Pose(12, 110, Math.toRadians(0));
     // Flower positions
     public static final Pose flower1 = new Pose(94, 19, Math.toRadians(270));
     public static final Pose flower2 = new Pose(16, 49, Math.toRadians(180));
