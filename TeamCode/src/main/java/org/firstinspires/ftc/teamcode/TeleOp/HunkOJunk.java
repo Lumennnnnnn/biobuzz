@@ -53,6 +53,7 @@ public class HunkOJunk extends OpMode {
 
     @Override
     public void loop() {
+        robot.pickhive(follower.pose());
         //Gamepad 1 set actions
         if (gamepad1.left_stick_x>0.01||gamepad1.left_stick_y>0.01||gamepad1.right_stick_x>0.01||gamepad1.left_stick_y<0.01||gamepad1.left_stick_x<0.01||gamepad1.right_stick_x<0.01) {
             if (robot.getAlliance() == ChaosConstants.Alliance.RED) {

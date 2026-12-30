@@ -218,4 +218,22 @@ public class Robot1 {
         }
         return minPoseToFlower;
     }
+
+    public void pickhive(Pose pose) {
+        if (myAlliance == Alliance.BLUE) {
+            if (pose.y() < 72) {
+                activeHive = ActiveHive.LEFT;
+            } else {
+                activeHive = ActiveHive.RIGHT;
+
+            }
+        } else {
+            if (pose.y() > 72) {
+                activeHive = ActiveHive.RIGHT;
+            } else {
+                activeHive = ActiveHive.LEFT;
+            }
+        }
+        updateTargetPose();
+    }
 }
