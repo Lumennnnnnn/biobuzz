@@ -228,7 +228,7 @@ public class Robot1 {
 
             }
         } else {
-            if (pose.y() > 72) {
+            if (pose.y() < 72) {
                 activeHive = ActiveHive.RIGHT;
             } else {
                 activeHive = ActiveHive.LEFT;
