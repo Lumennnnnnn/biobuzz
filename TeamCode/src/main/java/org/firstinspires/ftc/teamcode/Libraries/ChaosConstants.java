@@ -46,6 +46,7 @@ public class ChaosConstants {
 
     public static double deployedPollenPosition = 0.57;
     public static double retractedPollenPosition = 0.1;
+    public static double intakePower = 0.6;
 
     public enum Alliance {
         BLUE,

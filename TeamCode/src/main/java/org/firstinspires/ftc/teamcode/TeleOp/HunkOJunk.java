@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.TeleOp;
 
 import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.elevatorServoSpeed;
 import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.fmt;
+import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.intakePower;
 import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.lastPose;
 import static org.firstinspires.ftc.teamcode.Libraries.ChaosConstants.turbineServoSpeed;
 
@@ -167,13 +168,14 @@ public class HunkOJunk extends OpMode {
             robot.setDesiredNectarFlywheelVelocity(Range.scale(gamepad2.right_stick_y, 0,1,y1n,y2n));
         }
 
+        //more gamepad 1 functions
         if (gamepad1.y) {
             // Go to the closest flower
             follower.hold(robot.closestFlowerPose(follower.pose()));
             // And deploy the Pollen Extractor
             robot.DeployPollenExtractor();
             // And spin the intake
-            robot.setDesiredIntakePower(1);
+            robot.setDesiredIntakePower(intakePower);
         }
         if (gamepad1.yWasReleased()) {
             robot.RetractPollenExtractor();
