@@ -142,7 +142,7 @@ public class HunkOJunk extends OpMode {
         if (gamepad2.y){
             robot.setDesiredTurbinePower(-turbineServoSpeed);
         }
-        robot.setDesiredIntakePower(gamepad2.left_trigger);
+        robot.setDesiredIntakePower(Range.scale(gamepad2.left_trigger, 0.0, 1.0, 0.0, 0.6));
 
         if (gamepad1.dpadUpWasReleased()) {
             y1p += 100;

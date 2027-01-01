@@ -65,7 +65,6 @@ public class Robot1 {
         nectarFlywheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         flyWheelMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         intakeWheelMotor = hardwareMap.get(DcMotorEx.class, "intakeWheel");
-        intakeWheelMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         intakeWheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         // 1150 RPM motor is 145.1 ticks per rotation. https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-5-2-1-ratio-24mm-length-8mm-rex-shaft-1150-rpm-3-3-5v-encoder/
         intakeWheelTicksPerRotation = 145.1;
