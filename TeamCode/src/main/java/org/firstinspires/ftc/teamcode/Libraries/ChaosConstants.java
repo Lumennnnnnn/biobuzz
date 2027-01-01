@@ -15,7 +15,7 @@ public class ChaosConstants {
     public static final Pose blueLeftHive = new Pose(84, 52);
     public static final Pose resetBlue = new Pose(134, 8.5, Math.toRadians(180));
     public static final Pose blueStartShootStart = new Pose(86,134,Math.toRadians(90));
-    public static final Pose blueStartShootEnd = new Pose(133, 45, Math.toRadians(180));
+    public static final Pose blueStartShootEnd = new Pose(133, 47, Math.toRadians(180));
     public static final Pose blueCornerStart = new Pose(134, 8.5, Math.toRadians(180));
     public static final Pose blueCornerShoot = new Pose(86,21, Math.toRadians(270));
     public static final Pose blueCornerEnd = new Pose(131, 30, Math.toRadians(180));
@@ -24,7 +24,7 @@ public class ChaosConstants {
     public static final Pose redLeftHive = new Pose(57, 90);
     public static final Pose resetRed = new Pose (9, 135.5, Math.toRadians(0));
     public static final Pose redStartShootStart = new Pose(55,9,Math.toRadians(270));
-    public static final Pose redStartShootEnd = new Pose(9, 92, Math.toRadians(0));
+    public static final Pose redStartShootEnd = new Pose(9, 90, Math.toRadians(0));
     public static final Pose redCornerStart = new Pose(9, 135.5, Math.toRadians(0));
     public static final Pose redCornerShoot = new Pose(58,120, Math.toRadians(90));
     public static final Pose redCornerEnd = new Pose(12, 110, Math.toRadians(0));
