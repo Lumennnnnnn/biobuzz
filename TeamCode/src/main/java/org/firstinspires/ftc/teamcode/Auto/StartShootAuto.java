@@ -69,7 +69,8 @@ public class StartShootAuto extends OpMode {
         Drawing.drawDebug(follower);
         switch (autoState){
             case 0://Shoots
-                robot.shoot(follower.pose());
+                robot.setDesiredFlywheelVelocity(1200);
+                robot.setElevatorServo(0.1);
                 robot.act();
                 if (state_timer.get(TimeUnit.SECONDS) > 10) {
                     robot.stopShooting();
